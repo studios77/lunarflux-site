@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import QuoteBuilder from './QuoteBuilder'
+import StickyCta from './StickyCta'
 
 /*
  * 메인 페이지 본문 (2026-12-13 리디자인).
@@ -10,7 +12,11 @@ import Link from 'next/link'
  *
  * 수치는 모두 사이트에 이미 있는 실제 값입니다(aidc specs, Guard 사양).
  * 새 숫자를 지어내지 마세요. 움직임은 globals.css 의 lf-* 클래스이고,
- * 모션 최소화 설정에서는 모두 멈춥니다. 서버 컴포넌트라 JS 가 없습니다.
+ * 모션 최소화 설정에서는 모두 멈춥니다. 본문은 서버 컴포넌트이고, 견적 계산기(QuoteBuilder)와
+ * 하단 고정 상담 바(StickyCta)만 클라이언트 컴포넌트입니다.
+ *
+ * 구매 전환 장치(2026-12-13): 무료 체험·무료 AI 인프라 상담 제안, 간편 견적, 도입 절차·FAQ,
+ * 하단 고정 상담 바. 무료 체험 기간·응답 시간 같은 약속은 확인된 것만 씁니다.
  */
 
 const MONO = 'font-mono text-meta tracking-[0.14em] text-accent'
@@ -60,6 +66,61 @@ const FEED = [
   { org: 'US · Cloud Provider', score: '71 · Scanner' },
   { org: 'US · Broadband ISP', score: '68 · RCE·LFI' },
   { org: 'CN · Regional ISP', score: '65 · 봇 의심' },
+]
+
+const STEPS = [
+  { n: '01', title: '무료 상담 신청', desc: '문의 페이지나 간편 견적으로 용도와 원하는 구성을 남겨 주세요.' },
+  { n: '02', title: '담당자 연락', desc: '접수 후 담당자가 연락드려 용도·사양을 함께 확인하고 견적을 안내합니다.' },
+  { n: '03', title: '구성 · 무료 체험', desc: 'GPU 가상서버와 AI 환경을 구성해 드립니다. 원하시면 무료 체험으로 먼저 써보세요.' },
+  { n: '04', title: '계약 · 운영', desc: '확정 후 월 단위로 이용하고, 24시간 관제 속에서 운영합니다.' },
+]
+
+const FAQ = [
+  {
+    q: '무료 체험은 어떻게 신청하나요?',
+    a: 'GPU 가상서버 신청서에서 사용 기간을 ‘무료 체험’으로 선택하거나, 간편 견적에서 ‘무료 체험’을 고르면 됩니다. 체험 기간과 사양은 담당자가 확인 후 안내해 드립니다.',
+  },
+  {
+    q: '신청하면 언제 연락이 오나요?',
+    a: '접수된 신청은 담당자가 확인하는 대로 이메일이나 전화로 연락드립니다. 영업일 기준 1일 이내 연락을 원칙으로 합니다.',
+  },
+  {
+    q: '약정 기간이 있나요?',
+    a: '월 단위로 이용할 수 있습니다. 장기 이용 시 약정·할인 조건은 상담에서 협의합니다.',
+  },
+  {
+    q: '쓰다가 사양을 바꿀 수 있나요?',
+    a: '네. 사용량이 늘면 GPU·vCPU·메모리·스토리지를 상향하거나 서버를 추가할 수 있습니다.',
+  },
+  {
+    q: '데이터는 어떻게 보관되나요?',
+    a: '고객 데이터는 계약한 서버 안에만 보관되며, 고객 동의 없이 외부로 옮기지 않습니다. 해지 시에는 데이터 반환·삭제 절차를 안내해 드립니다.',
+  },
+  {
+    q: '장애가 나면 어떻게 하나요?',
+    a: 'AI 데이터센터와 서버는 24시간 관제됩니다. 이상이 감지되면 담당 엔지니어가 확인하고 고객께 상황을 알려 드립니다.',
+  },
+]
+
+const FAQ_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}
+
+const OFFERS = [
+  {
+    title: 'GPU 가상서버 무료 체험',
+    desc: '원하는 AI 환경이 구성된 GPU 가상서버를 먼저 써보고 결정하세요.',
+    cta: '무료 체험 신청',
+    href: '/services/ai-hosting/?term=무료 체험#order',
+  },
+  {
+    title: '무료 AI 인프라 상담',
+    desc: 'GPU 사양·코로케이션·보안 구성까지, 용도에 맞는 설계를 전문가가 함께 잡아 드립니다.',
+    cta: '무료 상담 신청',
+    href: '/contact/',
+  },
 ]
 
 function PillarIcon({ kind }: { kind: Pillar['icon'] }) {
@@ -319,7 +380,18 @@ export default function HomeLanding() {
               AI 보안 플랫폼
             </a>
           </div>
-        </div>
+          {/* 무료 혜택 제안 */}
+          <div className="lf-rise mt-7 flex max-w-[620px] flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-accent/30 bg-canvas/60 px-4 py-3 text-[14px] backdrop-blur-sm [animation-delay:.4s]">
+            <span className="rounded-full bg-accent px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-[0.1em] text-canvas">FREE</span>
+            <Link href="/services/ai-hosting/?term=무료 체험#order" className="font-bold text-fg underline-offset-4 hover:text-accent hover:underline">
+              GPU 가상서버 무료 체험
+            </Link>
+            <span className="hidden text-fg-subtle sm:inline" aria-hidden="true">·</span>
+            <Link href="/contact/" className="font-bold text-fg underline-offset-4 hover:text-accent hover:underline">
+              무료 AI 인프라 상담
+            </Link>
+            <a href="#quote" className="ml-auto text-accent hover:text-accent-2">간편 견적 →</a>
+          </div>        </div>
       </section>
 
       {/* MARQUEE — 같은 목록을 두 번 이어 붙여 -50% 이동이 끊김 없이 이어집니다. */}
@@ -430,6 +502,19 @@ export default function HomeLanding() {
         </div>
       </section>
 
+      {/* 간편 견적 — 가격 없이 구성만 고르고, 그 구성이 채워진 신청서로 보냅니다. */}
+      <section id="quote" className="container-page scroll-mt-24 pb-32">
+        <p className={MONO}>QUICK QUOTE</p>
+        <h2 className={SECTION_H2}>30초 만에 GPU 가상서버 구성하기</h2>
+        <p className="mt-4 max-w-[640px] break-keep text-[15px] leading-[1.7] text-fg-muted">
+          용도와 GPU를 고르면 그 구성 그대로 신청서가 채워집니다. 확인 후 맞춤 견적을 보내드리고, 무료 체험으로 먼저
+          써보실 수도 있습니다.
+        </p>
+        <div className="mt-10">
+          <QuoteBuilder />
+        </div>
+      </section>
+
       {/* 03 PLATFORM */}
       <section id="platform" className="border-t border-line bg-elev">
         <div className="container-page py-32">
@@ -508,8 +593,55 @@ export default function HomeLanding() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="border-t border-line bg-[radial-gradient(ellipse_60%_80%_at_50%_100%,rgba(45,212,191,.18),transparent_70%)]">
+      {/* 도입 절차 + FAQ. 답변은 일반 정책 문구입니다 — 약정·응답 시간·데이터 정책이
+          바뀌면 여기와 FAQ_LD 를 함께 고치세요. */}
+      <section id="faq" aria-labelledby="faq-title" className="border-t border-line bg-elev">
+        <div className="container-page py-32">
+          <p className={MONO}>HOW IT WORKS</p>
+          <h2 id="faq-title" className={SECTION_H2}>
+            신청부터 사용까지, 이렇게 진행됩니다
+          </h2>
+          <ol className="mt-12 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
+            {STEPS.map((s) => (
+              <li key={s.n} className="relative rounded-2xl border border-line bg-canvas/60 p-6">
+                <span className="font-mono text-[13px] font-bold tracking-[0.1em] text-accent">{s.n}</span>
+                <h3 className="mt-3 text-[18px] font-extrabold">{s.title}</h3>
+                <p className="mt-2 break-keep text-[14px] leading-[1.6] text-fg-muted">{s.desc}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-20 grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+            <div>
+              <p className={MONO}>FAQ</p>
+              <h3 className="mt-4 break-keep text-[clamp(1.5rem,2.6vw,2rem)] font-black leading-[1.2] tracking-[-0.03em]">
+                자주 묻는 질문
+              </h3>
+              <p className="mt-4 break-keep text-[15px] leading-[1.7] text-fg-muted">
+                여기 없는 질문은 무료 상담에서 바로 답해 드립니다.
+              </p>
+              <Link href="/contact/" className="mt-6 inline-block font-bold text-accent hover:text-accent-2">
+                질문하기 →
+              </Link>
+            </div>
+            <div className="divide-y divide-line border-y border-line">
+              {FAQ.map((f) => (
+                <details key={f.q} className="group py-5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-bold text-fg [&::-webkit-details-marker]:hidden">
+                    {f.q}
+                    <span aria-hidden="true" className="text-[20px] font-normal text-accent transition-transform group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="mt-3 break-keep pr-8 text-[15px] leading-[1.7] text-fg-muted">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
+      </section>
+
+      {/* CTA — 무료 혜택 두 가지를 카드로 */}
+      <section id="cta" className="border-t border-line bg-[radial-gradient(ellipse_60%_80%_at_50%_100%,rgba(45,212,191,.18),transparent_70%)]">
         <div className="container-page max-w-[1000px] py-36 text-center">
           <h2 className="break-keep text-[clamp(2.125rem,4.5vw,3.25rem)] font-black leading-[1.05] tracking-[-0.04em]">
             AI 인프라와 보안,
@@ -517,24 +649,25 @@ export default function HomeLanding() {
             한 팀에 맡기세요.
           </h2>
           <p className="mx-auto mt-6 max-w-[560px] break-keep text-[17px] leading-[1.6] text-fg-muted">
-            GPU 상면 견적부터 보안 진단까지, 전문가가 직접 답합니다.
+            부담 없이 먼저 써보고, 전문가와 함께 결정하세요.
           </p>
-          <div className="mt-11 flex flex-wrap justify-center gap-3.5">
-            <Link
-              href="/contact/"
-              className="rounded-full bg-accent px-8 py-5 text-[15px] font-bold text-canvas transition-colors hover:bg-accent-2"
-            >
-              무료 상담 신청
-            </Link>
-            <a
-              href="#platform"
-              className="rounded-full border border-white/25 px-8 py-5 text-[15px] font-semibold text-fg transition-colors hover:border-accent hover:text-accent"
-            >
-              플랫폼 살펴보기
-            </a>
+          <div className="mt-12 grid gap-4 text-left sm:grid-cols-2">
+            {OFFERS.map((o) => (
+              <Link
+                key={o.title}
+                href={o.href}
+                className="group block rounded-3xl border border-accent/35 bg-canvas/70 p-7 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-accent"
+              >
+                <span className="rounded-full bg-accent px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-[0.1em] text-canvas">FREE</span>
+                <h3 className="mt-4 text-[22px] font-extrabold text-fg">{o.title}</h3>
+                <p className="mt-2 break-keep text-[15px] leading-[1.6] text-fg-muted">{o.desc}</p>
+                <span className="mt-5 inline-block font-bold text-accent group-hover:text-accent-2">{o.cta} →</span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
-    </>
+
+      <StickyCta />    </>
   )
 }
