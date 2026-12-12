@@ -41,7 +41,6 @@ export const SEO_KEYWORDS: string[] = [
   'WAF',
   '웹방화벽',
   '통합 보안 어플라이언스',
-  'JA4',
   '봇 차단',
 
   // 네트워크 보안
