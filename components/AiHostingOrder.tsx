@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 
 /*
- * AI 호스팅 요금제 + 신청서 (1단계).
+ * GPU 가상서버 요금제 + 신청서 (1단계). (주소는 /services/ai-hosting/ 그대로)
  *
  * 신청은 기존 문의 경로(/api/contact, Cloudflare Pages Function)로 보냅니다.
  * 함수가 받는 필드는 name·company·service·email·message 뿐이라, 연락처·요금제·
@@ -20,34 +20,33 @@ const PLANS: { id: PlanId; tag: string; name: string; desc: string; points: stri
   {
     id: 'inference',
     tag: 'INFERENCE',
-    name: 'AI 추론 서버',
+    name: 'GPU 가상서버 추론형',
     desc: '사내 챗봇·문서 검색 등 LLM을 서비스로 띄울 때',
-    points: ['LLM 추론 서빙 환경 사전 구성', 'API 엔드포인트로 바로 호출', 'GPU 사양·수량 맞춤 구성'],
+    points: ['GPU 할당 가상서버', 'LLM 추론 서빙 환경 사전 구성', 'API 엔드포인트로 바로 호출'],
     popular: true,
   },
   {
     id: 'training',
     tag: 'TRAINING',
-    name: 'AI 개발·학습 서버',
+    name: 'GPU 가상서버 학습형',
     desc: '모델 파인튜닝·실험·연구용',
-    points: ['AI 개발·학습 환경 사전 구성', '노트북 환경 웹 접속', '대용량 데이터셋 스토리지 협의'],
+    points: ['GPU 할당 가상서버 · 대용량 메모리', 'AI 개발·학습 환경 사전 구성', '데이터셋용 스토리지 확장 협의'],
   },
   {
     id: 'dedicated',
-    tag: 'DEDICATED',
-    name: '전용 GPU 서버',
-    desc: '환경을 직접 구성하고 싶을 때',
-    points: ['GPU 서버 단독 사용', 'OS만 설치 또는 원하는 환경 요청', '관리자 권한 전체 제공'],
+    tag: 'CUSTOM',
+    name: 'GPU 가상서버 커스텀',
+    desc: 'GPU·vCPU·메모리를 직접 정하고 싶을 때',
+    points: ['GPU·vCPU·메모리·스토리지 자유 구성', 'OS만 설치 또는 원하는 환경 요청', '관리자 권한 전체 제공'],
   },
 ]
-
 const ENVS = ['LLM 추론 서빙 환경', 'AI 개발·학습 환경', 'OS만 설치 (직접 구성)'] as const
 const TERMS = ['1개월', '3개월', '6개월', '12개월', '상담 후 결정'] as const
 
 const STEPS = [
   { n: '01', title: '신청', desc: '요금제·AI 환경을 골라 신청서 제출' },
   { n: '02', title: '확인', desc: '담당자가 사양·기간을 확인하고 견적 안내' },
-  { n: '03', title: '구성', desc: 'GPU 서버와 선택한 AI 환경을 구성' },
+  { n: '03', title: '구성', desc: 'GPU 가상서버를 만들고 선택한 AI 환경을 구성' },
   { n: '04', title: '전달', desc: '접속 정보를 이메일로 보내드립니다' },
 ]
 
@@ -112,10 +111,10 @@ export default function AiHostingOrder() {
     setStatus('idle')
     const plan = PLANS.find((p) => p.id === form.plan)!
     const message = [
-      '[AI 호스팅 신청]',
+      '[GPU 가상서버 신청]',
       `요금제: ${plan.name}`,
       `AI 환경: ${form.env}`,
-      `GPU 요구 사양: ${form.gpu || '(미기재)'}`,
+      `희망 사양: ${form.gpu || '(미기재)'}`,
       `사용 기간: ${form.term}`,
       `연락처: ${form.phone || '(미기재)'}`,
       '',
@@ -130,7 +129,7 @@ export default function AiHostingOrder() {
           name: form.name,
           company: form.company,
           email: form.email,
-          service: 'AI 호스팅 신청',
+          service: 'GPU 가상서버 신청',
           message,
         }),
       })
@@ -157,10 +156,10 @@ export default function AiHostingOrder() {
         <div className="container-page">
           <h2 className="mb-2 font-mono text-meta uppercase tracking-[0.14em] text-accent">요금제</h2>
           <p className="mb-2 break-keep text-[clamp(1.4rem,3vw,2rem)] font-bold tracking-[-0.02em]">
-            용도에 맞는 AI 서버를 고르세요
+            용도에 맞는 GPU 가상서버를 고르세요
           </p>
           <p className="mb-10 break-keep text-body text-fg-muted">
-            GPU 사양·수량과 사용 기간에 따라 맞춤 견적으로 안내합니다. 부가세 별도.
+            GPU·vCPU·메모리·스토리지와 사용 기간에 따라 맞춤 견적으로 안내합니다. 부가세 별도.
           </p>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {PLANS.map((p) => (
@@ -223,9 +222,9 @@ export default function AiHostingOrder() {
       <section id="order" className="scroll-mt-24 py-20 md:py-28">
         <div className="container-page max-w-3xl">
           <h2 className="mb-2 font-mono text-meta uppercase tracking-[0.14em] text-accent">신청서</h2>
-          <p className="mb-2 text-[clamp(1.4rem,3vw,2rem)] font-bold tracking-[-0.02em]">AI 호스팅 신청</p>
+          <p className="mb-2 text-[clamp(1.4rem,3vw,2rem)] font-bold tracking-[-0.02em]">GPU 가상서버 신청</p>
           <p className="mb-8 break-keep text-body text-fg-muted">
-            신청서를 확인한 뒤 담당자가 사양과 견적을 안내하고, 확정되면 서버를 구성해 접속 정보를 이메일로 보내드립니다.
+            신청서를 확인한 뒤 담당자가 사양과 견적을 안내하고, 확정되면 GPU 가상서버를 만들어 접속 정보를 이메일로 보내드립니다.
           </p>
 
           <form onSubmit={submit} className="flex flex-col gap-5 rounded-xl border border-line bg-surface p-6 sm:p-8">
@@ -273,13 +272,13 @@ export default function AiHostingOrder() {
             </div>
 
             <div>
-              <label htmlFor="ah-gpu" className={LABEL}>GPU 요구 사양</label>
+              <label htmlFor="ah-gpu" className={LABEL}>희망 사양</label>
               <input
                 id="ah-gpu"
                 value={form.gpu}
                 onChange={(e) => set('gpu', e.target.value)}
                 className={FIELD}
-                placeholder="예: GPU 메모리 24GB 이상 1장, 70B 모델 서빙 예정"
+                placeholder="예: GPU 메모리 24GB 이상 · vCPU 8 · 메모리 64GB · 스토리지 500GB"
                 maxLength={200}
               />
             </div>
@@ -334,7 +333,7 @@ export default function AiHostingOrder() {
               disabled={busy}
               className="rounded-lg bg-accent px-6 py-4 text-body font-bold text-canvas transition-colors hover:bg-accent-2 disabled:opacity-60"
             >
-              {busy ? '전송 중…' : 'AI 호스팅 신청하기'}
+              {busy ? '전송 중…' : 'GPU 가상서버 신청하기'}
             </button>
 
             <div aria-live="polite">

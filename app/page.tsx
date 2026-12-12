@@ -66,6 +66,15 @@ export default function Home() {
               '@type': 'Offer',
               itemOffered: {
                 '@type': 'Service',
+                name: 'GPU 가상서버',
+                description:
+                  '신청형 GPU 가상서버. 추론형 · 학습형 · 커스텀, GPU 드라이버와 AI 실행 환경 사전 구성.',
+              },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
                 name: 'AIDC 코로케이션',
                 description:
                   '고객 GPU 서버 입주 · 고전력 상면 임대. 랙당 최대 40kW, GPU 전용 냉각, 이중화 전력, 10G/40G 네트워크, 24시간 관제.',

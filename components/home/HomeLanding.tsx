@@ -17,8 +17,15 @@ const MONO = 'font-mono text-meta tracking-[0.14em] text-accent'
 const SECTION_H2 =
   'mt-4 break-keep text-[clamp(1.875rem,3.6vw,2.625rem)] font-black leading-[1.1] tracking-[-0.035em]'
 
+const HOSTING_PLANS = [
+  { tag: 'INFERENCE', name: 'GPU 가상서버 추론형', desc: '사내 챗봇·문서 검색 등 LLM을 서비스로 띄울 때', popular: true },
+  { tag: 'TRAINING', name: 'GPU 가상서버 학습형', desc: '모델 파인튜닝·실험·연구용', popular: false },
+  { tag: 'CUSTOM', name: 'GPU 가상서버 커스텀', desc: 'GPU·vCPU·메모리를 직접 정하고 싶을 때', popular: false },
+]
+
 const MARQUEE = [
   'AIDC COLOCATION',
+  'GPU VIRTUAL SERVER',
   'NEXT-GEN FIREWALL',
   'AI SOC 24/7',
   'LLM SECURITY AUDIT',
@@ -394,10 +401,67 @@ export default function HomeLanding() {
         <RackVisual />
       </section>
 
-      {/* 02 PLATFORM */}
+      {/* 02 GPU 가상서버 — 코로케이션(장비 입주) 바로 다음에, 장비 없이 쓰는 신청형 상품으로 잇습니다.
+          요금은 견적제라 숫자를 두지 않습니다(lib/servicesData 의 ai-hosting 과 같은 내용). */}
+      <section id="hosting" className="container-page pb-32">
+        <div className="relative overflow-hidden rounded-3xl border border-line bg-[radial-gradient(ellipse_60%_80%_at_100%_0%,rgba(96,165,250,.14),transparent_60%),#0a101c] px-7 py-12 sm:px-12 sm:py-14">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-[640px]">
+              <p className={MONO}>02 — GPU VIRTUAL SERVER</p>
+              <h2 className={SECTION_H2}>
+                장비 없이,
+                <br />
+                신청만으로 GPU 가상서버
+              </h2>
+              <p className="mt-5 break-keep text-[clamp(1rem,1.3vw,1.0625rem)] leading-[1.7] text-fg-muted">
+                GPU 장비를 사거나 입주시킬 필요가 없습니다. GPU가 할당된 가상서버를 신청하면 GPU 드라이버와 AI 실행
+                환경까지 구성해 접속 정보를 이메일로 보내드립니다.
+              </p>
+            </div>
+            <Link
+              href="/services/ai-hosting/#order"
+              className="rounded-full bg-accent px-6 py-4 text-[15px] font-bold text-canvas transition-colors hover:bg-accent-2"
+            >
+              GPU 가상서버 신청하기 →
+            </Link>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {HOSTING_PLANS.map((p) => (
+              <Link
+                key={p.tag}
+                href="/services/ai-hosting/"
+                className={`block rounded-2xl border p-6 text-fg transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-accent ${
+                  p.popular ? 'border-accent/60 bg-accent/[.06]' : 'border-line bg-canvas/60'
+                }`}
+              >
+                <p className={`m-0 font-mono text-[12px] tracking-[0.12em] ${p.popular ? 'text-accent' : 'text-fg-subtle'}`}>
+                  {p.tag}
+                </p>
+                <h3 className="mt-2 text-[19px] font-extrabold">{p.name}</h3>
+                <p className="mt-2 break-keep text-[14px] leading-[1.6] text-fg-muted">{p.desc}</p>
+                <p className="mt-4 text-[14px] font-bold text-accent-2">맞춤 견적</p>
+              </Link>
+            ))}
+          </div>
+
+          <ol className="mt-8 flex list-none flex-wrap items-center gap-x-3 gap-y-2 p-0 font-mono text-[12px] tracking-[0.08em] text-fg-subtle">
+            {['신청', '확인 · 견적', 'GPU 가상서버 · AI 환경 구성', '접속 정보 이메일 발송'].map((step, i, arr) => (
+              <li key={step} className="flex items-center gap-3">
+                <span>
+                  <span className="text-accent">0{i + 1}</span> {step}
+                </span>
+                {i < arr.length - 1 && <span aria-hidden="true">→</span>}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 03 PLATFORM */}
       <section id="platform" className="border-t border-line bg-elev">
         <div className="container-page py-32">
-          <p className={MONO}>02 — AI SECURITY PLATFORM</p>
+          <p className={MONO}>03 — AI SECURITY PLATFORM</p>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 className={`${SECTION_H2} max-w-[720px]`}>
               네트워크부터 LLM까지,
@@ -444,7 +508,7 @@ export default function HomeLanding() {
           </div>
         </div>
         <div className="min-w-0 flex-[1_1_420px]">
-          <p className={MONO}>03 — FLAGSHIP</p>
+          <p className={MONO}>04 — FLAGSHIP</p>
           <h2 className={SECTION_H2}>Lunarflux Guard</h2>
           <p className="mt-6 break-keep text-[clamp(1rem,1.3vw,1.0625rem)] leading-[1.7] text-fg-muted">
             차세대 방화벽과 웹 방화벽, 로컬 AI를 한 대에 융합한 자체 개발 어플라이언스. 에이전트 설치 없이 L2 투명
