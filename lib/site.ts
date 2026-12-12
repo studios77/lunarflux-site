@@ -25,7 +25,7 @@ export const SITE_ORIGIN = 'https://lunarflux.ai'
  *
  * 복구 절차 전체와 확인 방법은 저장소 루트의 `MAINTENANCE.md` 에 있습니다.
  */
-export const MAINTENANCE = true
+export const MAINTENANCE = false
 
 /**
  * 리뉴얼 안내에 싣는 연락처.
@@ -121,7 +121,7 @@ export const SALESIQ: SalesIqConfig = {
  * 특정 페이지만 갱신됐다면 아래 `STATIC_PAGES.lastModified` 나
  * `ServiceData.updated` 로 그 페이지만 덮어쓰면 됩니다.
  */
-export const CONTENT_LAST_MODIFIED = '2026-08-08'
+export const CONTENT_LAST_MODIFIED = '2026-12-13'
 
 export type StaticPage = {
   path: string
