@@ -15,7 +15,7 @@ const USES = [
 ] as const
 const COUNTS = ['1장', '2장', '4장', '8장 이상', '잘 모르겠음'] as const
 const MEMS = ['24GB 이상', '48GB 이상', '80GB 이상', '잘 모르겠음'] as const
-const TERMS = ['무료 체험', '1개월', '3개월', '6개월', '12개월'] as const
+const TERMS = ['1개월', '3개월', '6개월', '12개월', '상담 후 결정'] as const
 
 type Use = (typeof USES)[number]['id']
 
@@ -58,7 +58,7 @@ export default function QuoteBuilder() {
   const [use, setUse] = useState<Use>('inference')
   const [count, setCount] = useState<(typeof COUNTS)[number]>('1장')
   const [mem, setMem] = useState<(typeof MEMS)[number]>('잘 모르겠음')
-  const [term, setTerm] = useState<(typeof TERMS)[number]>('무료 체험')
+  const [term, setTerm] = useState<(typeof TERMS)[number]>('1개월')
 
   const u = USES.find((x) => x.id === use)!
   const gpu = `GPU ${count} · GPU 메모리 ${mem}`
@@ -118,14 +118,6 @@ export default function QuoteBuilder() {
           >
             이 구성으로 견적 받기 →
           </a>
-          {term !== '무료 체험' && (
-            <a
-              href={href('무료 체험')}
-              className="rounded-full border border-white/25 px-6 py-3.5 text-center text-[14px] font-semibold text-fg transition-colors hover:border-accent hover:text-accent"
-            >
-              이 구성으로 무료 체험 신청
-            </a>
-          )}
         </div>
       </div>
     </div>

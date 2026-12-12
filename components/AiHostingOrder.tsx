@@ -41,9 +41,8 @@ const PLANS: { id: PlanId; tag: string; name: string; desc: string; points: stri
   },
 ]
 const ENVS = ['LLM 추론 서빙 환경', 'AI 개발·학습 환경', 'OS만 설치 (직접 구성)'] as const
-// '무료 체험'은 메인의 무료 체험 제안·견적 계산기에서 ?term=무료 체험 으로 넘어옵니다.
-// 체험 기간·사양은 담당자가 확인 후 안내합니다 — 기간을 여기서 약속하지 마세요.
-const TERMS = ['무료 체험', '1개월', '3개월', '6개월', '12개월', '상담 후 결정'] as const
+// GPU 가상서버 무료 체험은 제공하지 않습니다(2026-12-13 결정).
+const TERMS = ['1개월', '3개월', '6개월', '12개월', '상담 후 결정'] as const
 
 const STEPS = [
   { n: '01', title: '신청', desc: '요금제·AI 환경을 골라 신청서 제출' },
@@ -76,12 +75,12 @@ const EMPTY: Form = {
   plan: 'inference',
   env: ENVS[0],
   gpu: '',
-  term: TERMS[1],
+  term: TERMS[0],
   message: '',
 }
 
 /**
- * 메인 견적 계산기·무료 체험 링크가 넘긴 구성(?plan=&env=&term=&gpu=)으로 신청서를 채웁니다.
+ * 메인 견적 계산기가 넘긴 구성(?plan=&env=&term=&gpu=)으로 신청서를 채웁니다.
  * 정적 내보내기라 useSearchParams 대신 마운트 후 location.search 를 읽습니다.
  * 목록에 없는 값은 무시합니다.
  */

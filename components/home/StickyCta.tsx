@@ -37,7 +37,7 @@ export default function StickyCta() {
     >
       <div className="flex items-center gap-2 rounded-full border border-accent/40 bg-canvas/85 p-1.5 shadow-[0_10px_40px_rgba(0,0,0,.5),0_0_30px_rgba(45,212,191,.15)] backdrop-blur-md">
         <span className="hidden pl-4 pr-2 text-[14px] text-fg-muted md:inline">
-          <b className="text-accent">무료 체험</b> · 무료 AI 인프라 상담
+          <b className="text-accent">무료</b> AI 인프라 상담 · 간편 견적
         </span>
         <Link
           href="/contact/"

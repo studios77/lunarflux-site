@@ -15,8 +15,9 @@ import StickyCta from './StickyCta'
  * 모션 최소화 설정에서는 모두 멈춥니다. 본문은 서버 컴포넌트이고, 견적 계산기(QuoteBuilder)와
  * 하단 고정 상담 바(StickyCta)만 클라이언트 컴포넌트입니다.
  *
- * 구매 전환 장치(2026-12-13): 무료 체험·무료 AI 인프라 상담 제안, 간편 견적, 도입 절차·FAQ,
- * 하단 고정 상담 바. 무료 체험 기간·응답 시간 같은 약속은 확인된 것만 씁니다.
+ * 구매 전환 장치(2026-12-13): 무료 AI 인프라 상담 제안, 간편 견적, 도입 절차·FAQ,
+ * 하단 고정 상담 바. 응답 시간 같은 약속은 확인된 것만 씁니다. GPU 가상서버 무료 체험은
+ * 제공하지 않습니다(2026-12-13 결정) — 다시 넣지 마세요.
  */
 
 const MONO = 'font-mono text-meta tracking-[0.14em] text-accent'
@@ -71,15 +72,11 @@ const FEED = [
 const STEPS = [
   { n: '01', title: '무료 상담 신청', desc: '문의 페이지나 간편 견적으로 용도와 원하는 구성을 남겨 주세요.' },
   { n: '02', title: '담당자 연락', desc: '접수 후 담당자가 연락드려 용도·사양을 함께 확인하고 견적을 안내합니다.' },
-  { n: '03', title: '구성 · 무료 체험', desc: 'GPU 가상서버와 AI 환경을 구성해 드립니다. 원하시면 무료 체험으로 먼저 써보세요.' },
+  { n: '03', title: '구성 · 전달', desc: 'GPU 가상서버와 AI 환경을 구성해 접속 정보를 이메일로 보내드립니다.' },
   { n: '04', title: '계약 · 운영', desc: '확정 후 월 단위로 이용하고, 24시간 관제 속에서 운영합니다.' },
 ]
 
 const FAQ = [
-  {
-    q: '무료 체험은 어떻게 신청하나요?',
-    a: 'GPU 가상서버 신청서에서 사용 기간을 ‘무료 체험’으로 선택하거나, 간편 견적에서 ‘무료 체험’을 고르면 됩니다. 체험 기간과 사양은 담당자가 확인 후 안내해 드립니다.',
-  },
   {
     q: '신청하면 언제 연락이 오나요?',
     a: '접수된 신청은 담당자가 확인하는 대로 이메일이나 전화로 연락드립니다. 영업일 기준 1일 이내 연락을 원칙으로 합니다.',
@@ -110,16 +107,18 @@ const FAQ_LD = {
 
 const OFFERS = [
   {
-    title: 'GPU 가상서버 무료 체험',
-    desc: '원하는 AI 환경이 구성된 GPU 가상서버를 먼저 써보고 결정하세요.',
-    cta: '무료 체험 신청',
-    href: '/services/ai-hosting/?term=무료 체험#order',
-  },
-  {
     title: '무료 AI 인프라 상담',
     desc: 'GPU 사양·코로케이션·보안 구성까지, 용도에 맞는 설계를 전문가가 함께 잡아 드립니다.',
     cta: '무료 상담 신청',
     href: '/contact/',
+    badge: 'FREE',
+  },
+  {
+    title: '간편 견적 받기',
+    desc: '용도와 GPU만 고르면, 그 구성이 채워진 신청서로 바로 이어집니다. 확인 후 맞춤 견적을 보내드립니다.',
+    cta: '간편 견적 시작',
+    href: '/#quote',
+    badge: '30초',
   },
 ]
 
@@ -383,15 +382,12 @@ export default function HomeLanding() {
           {/* 무료 혜택 제안 */}
           <div className="lf-rise mt-7 flex max-w-[620px] flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-accent/30 bg-canvas/60 px-4 py-3 text-[14px] backdrop-blur-sm [animation-delay:.4s]">
             <span className="rounded-full bg-accent px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-[0.1em] text-canvas">FREE</span>
-            <Link href="/services/ai-hosting/?term=무료 체험#order" className="font-bold text-fg underline-offset-4 hover:text-accent hover:underline">
-              GPU 가상서버 무료 체험
-            </Link>
-            <span className="hidden text-fg-subtle sm:inline" aria-hidden="true">·</span>
             <Link href="/contact/" className="font-bold text-fg underline-offset-4 hover:text-accent hover:underline">
               무료 AI 인프라 상담
             </Link>
             <a href="#quote" className="ml-auto text-accent hover:text-accent-2">간편 견적 →</a>
-          </div>        </div>
+          </div>
+        </div>
       </section>
 
       {/* MARQUEE — 같은 목록을 두 번 이어 붙여 -50% 이동이 끊김 없이 이어집니다. */}
@@ -507,8 +503,8 @@ export default function HomeLanding() {
         <p className={MONO}>QUICK QUOTE</p>
         <h2 className={SECTION_H2}>30초 만에 GPU 가상서버 구성하기</h2>
         <p className="mt-4 max-w-[640px] break-keep text-[15px] leading-[1.7] text-fg-muted">
-          용도와 GPU를 고르면 그 구성 그대로 신청서가 채워집니다. 확인 후 맞춤 견적을 보내드리고, 무료 체험으로 먼저
-          써보실 수도 있습니다.
+          용도와 GPU를 고르면 그 구성 그대로 신청서가 채워집니다. 확인 후 맞춤 견적을
+          보내드립니다.
         </p>
         <div className="mt-10">
           <QuoteBuilder />
@@ -649,7 +645,7 @@ export default function HomeLanding() {
             한 팀에 맡기세요.
           </h2>
           <p className="mx-auto mt-6 max-w-[560px] break-keep text-[17px] leading-[1.6] text-fg-muted">
-            부담 없이 먼저 써보고, 전문가와 함께 결정하세요.
+            용도에 맞는 구성부터 견적까지, 전문가와 함께 결정하세요.
           </p>
           <div className="mt-12 grid gap-4 text-left sm:grid-cols-2">
             {OFFERS.map((o) => (
@@ -658,7 +654,7 @@ export default function HomeLanding() {
                 href={o.href}
                 className="group block rounded-3xl border border-accent/35 bg-canvas/70 p-7 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-accent"
               >
-                <span className="rounded-full bg-accent px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-[0.1em] text-canvas">FREE</span>
+                <span className="rounded-full bg-accent px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-[0.1em] text-canvas">{o.badge}</span>
                 <h3 className="mt-4 text-[22px] font-extrabold text-fg">{o.title}</h3>
                 <p className="mt-2 break-keep text-[15px] leading-[1.6] text-fg-muted">{o.desc}</p>
                 <span className="mt-5 inline-block font-bold text-accent group-hover:text-accent-2">{o.cta} →</span>
