@@ -1,10 +1,7 @@
 import Nav from '@/components/Nav'
 import { MAINTENANCE, SITE_NAME, SITE_ORIGIN } from '@/lib/site'
 import { SEO_DEFAULT_DESCRIPTION } from '@/lib/seo'
-import Hero from '@/components/Hero'
-import Services from '@/components/Services'
-import Flagship from '@/components/Flagship'
-import ClosingCta from '@/components/ClosingCta'
+import HomeLanding from '@/components/home/HomeLanding'
 import Footer from '@/components/Footer'
 import ScrollTop from '@/components/ScrollTop'
 import Maintenance from '@/components/Maintenance'
@@ -128,15 +125,12 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="grid-bg" />
       <Nav />
       <main id="main-content">
-        {/* 자체 제품 → 보안 4개 축 → 마무리. 예전의 EdgeSection·About 은
-            내용이 겹치고 길어 Flagship·ClosingCta 로 흡수했습니다. */}
-        <Hero />
-        <Flagship />
-        <Services />
-        <ClosingCta />
+        {/* 2026-12-13 글로벌 브랜드형 리디자인. 히어로 → AIDC 코로케이션 →
+            AI 보안 플랫폼 → Guard → 서버 운영 → 상담. 예전 Hero·Flagship·
+            Services·ClosingCta 는 git 기록에 있습니다. */}
+        <HomeLanding />
       </main>
       <Footer />
       <ScrollTop />

@@ -250,6 +250,28 @@ body::before {
   50%      { opacity: 1; }
 }
 
+/* ---------------------------------------------------------------------------
+   홈(글로벌 브랜드형, 2026-12-13) 전용 움직임. components/home/* 에서만 씁니다.
+   모두 장식이라, 모션 최소화 설정에서는 아래 미디어 쿼리가 통째로 끕니다.
+--------------------------------------------------------------------------- */
+@keyframes lf-spin    { to { transform: rotate(360deg); } }
+@keyframes lf-pulse   { 0%, 100% { opacity: .35; transform: scale(1); } 50% { opacity: 1; transform: scale(1.35); } }
+@keyframes lf-scan    { from { transform: translateY(-100%); } to { transform: translateY(900%); } }
+@keyframes lf-marquee { to { transform: translateX(-50%); } }
+@keyframes lf-dash    { to { stroke-dashoffset: -400; } }
+
+.lf-orbit  { animation: lf-spin 60s linear infinite; transform-origin: 50% 50%; transform-box: view-box; }
+.lf-orbit2 { animation: lf-spin 38s linear infinite reverse; transform-origin: 50% 50%; transform-box: view-box; }
+.lf-node   { animation: lf-pulse 2.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+.lf-flow   { stroke-dasharray: 6 10; animation: lf-dash 6s linear infinite; }
+.lf-scan   { animation: lf-scan 4s linear infinite; }
+.lf-marquee { animation: lf-marquee 40s linear infinite; }
+.lf-rise   { animation: fadeUp .9s cubic-bezier(.2, .7, .2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lf-orbit, .lf-orbit2, .lf-node, .lf-flow, .lf-scan, .lf-marquee, .lf-rise { animation: none !important; }
+}
+
 /* 모션 최소화를 선호하는 사용자에게는 등장 애니메이션을 끕니다.
    `.reveal` 은 위에서 no-preference 일 때만 적용하므로 여기서 되돌릴 것이
    없습니다 — 애초에 숨겨지지 않습니다. */
