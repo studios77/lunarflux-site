@@ -36,3 +36,6 @@ next-env.d.ts
 
 # 내부 자료 반입용 (커밋하지 않음)
 _input/
+
+# 히어로 사진 원본(수 MB). 웹용 변환본은 public/hero-aidc-*.jpg
+/soc*.png

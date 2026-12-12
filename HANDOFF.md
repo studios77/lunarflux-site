@@ -29,6 +29,24 @@
 > - 메뉴 순서: AI 코로케이션 → 네트워크 보안 → 클라우드·AI 보안 → 보안 운영 → 서버 운영. 홈 제목 `LunarFlux AI | AI 코로케이션 · 차세대 방화벽 · AI 보안 관제`
 > - AIDC 사양 문구는 dmnsolution 의 AI 코로케이션과 같은 사실만 씁니다. 바꿀 때 두 저장소를 함께 확인하세요
 
+> **메인 리디자인 · GPU 가상서버 · 구매 전환 장치 (2026-12-13, 모두 배포 완료)**
+>
+> - 홈 본문은 `components/home/HomeLanding.tsx` 하나입니다. 순서: 히어로 → 흐름 띠 → 수치 → 01 AIDC 코로케이션(3D 랙) → 02 GPU 가상서버 → 간편 견적(`#quote`) → 03 AI 보안 플랫폼 → 04 Guard → 서버 운영 → 도입 절차·FAQ(`#faq`) → 상담 카드(`#cta`) + 하단 고정 상담 바(`StickyCta`)
+> - 히어로 배경: `public/hero-aidc-full.jpg` / `-960.jpg` (원본 `soc_2.png`, **GPU 제조사 로고·'GPU Server' 표기판은 검게 지운 상태**). LunarFlux 간판·명찰을 합성한 버전(`8563bd3`)은 티가 나서 되돌렸습니다(`6370721`)
+> - 색: 청록 `#2dd4bf` · 블루 `#60a5fa` · 배경 `#05070d` (dmns 와 구분). 디자인 시안: https://claude.ai/artifact/UfwQ3AgasceR5dCyMdN7qN
+> - **GPU 가상서버** = `/services/ai-hosting/` (처음 'AI 호스팅'으로 공개해 슬러그 유지). 요금제 추론형·학습형·커스텀, 전부 **맞춤 견적**. 신청서 `components/AiHostingOrder.tsx` → `/api/contact`, 쿼리 `?plan=&env=&term=&gpu=` 로 미리 채움(간편 견적 `QuoteBuilder` 가 사용). 메뉴에 NEW 배지
+> - **GPU 가상서버 무료 체험은 제공하지 않습니다** — 넣었다가 뺐습니다. 무료 혜택은 '무료 AI 인프라 상담'만
+> - **비공개**: 서버 모델명(Dell R720 등)·CPU·iDRAC·GPU 모델/제조사·가상화 제품명(Proxmox·KVM·VMware)·JA4+(MOU 전). 빌드 결과물에서 이 단어들이 안 나오는지 확인하세요
+> - FAQ 답변(연락 1영업일, 월 단위·약정 협의, 데이터 외부 이전 없음)은 일반 문구 — 실제 정책이 정해지면 `FAQ` 상수를 고치세요
+>
+> **다음에 할 일 (오전 이어서)**
+> 1. GPU 가상서버 신청서로 테스트 신청 → 관리자 알림 도착 확인 (`/api/contact` 웹훅·메일 설정 여부 미확인)
+> 2. 네이버·구글에 홈과 `/services/ai-hosting/` 재수집 요청
+> 3. 보류 중인 전환 장치: ② 고객사·인증 신뢰 띠 ③ 시작가 공개 ④ 업종별 사례 — 실제 자료가 있어야 진행
+> 4. 히어로 사진 오른쪽 'AIDC AI Data Center' 간판·옷 글자 처리 방법 결정(실사진 교체 권장), 'SOC · LIVE MONITORING' 배지 문구 검토
+> 5. 자동 구성(2단계: 주문 저장·승인·서버 자동 생성)·온라인 결제(3단계) — 인프라 API 정보 필요
+> 6. 쓰지 않는 예전 홈 컴포넌트(`Hero`, `Flagship`, `ClosingCta` 등) 정리
+
 | | |
 |---|---|
 | 라이브 | https://lunarflux.ai |
