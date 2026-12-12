@@ -85,80 +85,6 @@ function PillarIcon({ kind }: { kind: Pillar['icon'] }) {
 }
 
 /*
- * 히어로 3D 구체 (Claude 디자인 시안 "히어로 — 3D 궤도 구체").
- * 경선 6개·위선 5개 고리로 만든 와이어프레임 구가 천천히 돌고, 기울어진 궤도 2개
- * 위를 빛나는 노드가 돕니다. CSS 3D 만 써서 JS 가 없습니다.
- * perspective 는 회전하는 요소(.lf-globe)의 바로 부모에 있어야 합니다.
- */
-const MERIDIANS = [0, 30, 60, 90, 120, 150]
-const PARALLELS = [
-  { z: 0, s: 1, a: 0.5 },
-  { z: 95, s: 0.866, a: 0.3 },
-  { z: -95, s: 0.866, a: 0.3 },
-  { z: 155, s: 0.58, a: 0.2 },
-  { z: -155, s: 0.58, a: 0.2 },
-]
-
-function HeroOrbit() {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute right-[-40px] top-[60px] hidden h-[620px] w-[620px] origin-top-right scale-[.8] [perspective:1400px] lg:block xl:right-0 xl:scale-100"
-    >
-      {/* 뒤쪽 빛 번짐 */}
-      <div className="absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(45,212,191,.22),rgba(96,165,250,.06)_45%,transparent_70%)] blur-[30px]" />
-
-      <div className="lf-globe absolute left-1/2 top-1/2 -ml-[190px] -mt-[190px] h-[380px] w-[380px]">
-        {MERIDIANS.map((deg) => (
-          <div
-            key={deg}
-            className="absolute inset-0 rounded-full border"
-            style={{
-              borderColor: `rgba(45,212,191,${deg % 90 === 0 ? 0.55 : 0.35})`,
-              transform: `rotateY(${deg}deg)`,
-            }}
-          />
-        ))}
-        {PARALLELS.map((p) => (
-          <div
-            key={p.z}
-            className="absolute inset-0 rounded-full border"
-            style={{
-              borderColor: `rgba(96,165,250,${p.a})`,
-              transform: `rotateX(90deg) translateZ(${p.z}px) scale(${p.s})`,
-            }}
-          />
-        ))}
-
-        {/* 기울어진 궤도 1 */}
-        <div className="absolute inset-[-70px] [transform-style:preserve-3d]" style={{ transform: 'rotateX(72deg) rotateY(-12deg)' }}>
-          <div className="lf-orbit-a absolute inset-0">
-            <div className="absolute inset-0 rounded-full border-[1.5px] border-dashed border-accent/60" />
-            <div className="absolute left-1/2 top-[-9px] -ml-[9px] h-[18px] w-[18px] rounded-full bg-accent shadow-[0_0_18px_#2dd4bf,0_0_40px_rgba(45,212,191,.6)]" />
-            <div className="absolute bottom-[-6px] left-1/2 -ml-[6px] h-3 w-3 rounded-full bg-accent-2 shadow-[0_0_14px_#60a5fa]" />
-          </div>
-        </div>
-
-        {/* 기울어진 궤도 2 */}
-        <div className="absolute inset-[-130px] [transform-style:preserve-3d]" style={{ transform: 'rotateX(64deg) rotateY(28deg)' }}>
-          <div className="lf-orbit-b absolute inset-0">
-            <div className="absolute inset-0 rounded-full border border-accent-2/35" />
-            <div className="absolute right-[-7px] top-1/2 -mt-[7px] h-3.5 w-3.5 rounded-full bg-accent-2 shadow-[0_0_16px_#60a5fa]" />
-            <div className="absolute left-[-5px] top-1/2 -mt-[5px] h-2.5 w-2.5 rounded-full bg-accent shadow-[0_0_12px_#2dd4bf]" />
-          </div>
-        </div>
-      </div>
-
-      {/* 중심 코어 */}
-      <div className="lf-core absolute left-1/2 top-1/2 -ml-[60px] -mt-[60px] h-[120px] w-[120px] rounded-full bg-[radial-gradient(circle_at_35%_30%,#e6fffb,#2dd4bf_35%,rgba(45,212,191,.15)_70%,transparent_72%)] shadow-[0_0_80px_rgba(45,212,191,.55)]" />
-
-      <p className="absolute inset-x-0 bottom-[18px] m-0 text-center font-mono text-[13px] tracking-[0.3em] text-fg-muted">
-        AI · SECURE · COMPUTE
-      </p>
-    </div>
-  )
-}
-/*
  * AIDC 3D 랙 장면. CSS 3D(perspective + preserve-3d)로 랙 3대를 상자로 세우고,
  * 장면 전체가 천천히 좌우로 돕니다. 왼쪽은 일반 랙(3~4kW), 가운데·오른쪽은
  * 고전력 GPU 랙 — 본문 "일반 랙(3~4kW)으로는 감당할 수 없는…" 과 같은 대비입니다.
@@ -339,11 +265,26 @@ export default function HomeLanding() {
     <>
       {/* HERO */}
       <section className="relative min-h-[760px] overflow-hidden lg:min-h-[820px]">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(rgba(45,212,191,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(45,212,191,.06)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_70%_60%_at_70%_40%,#000_30%,transparent_75%)]"
+        {/* 배경 사진: AI 보안 관제센터(soc.png 를 1920/960 으로 변환, 생성 도구 표시 잘라냄).
+            AI 생성 이미지라 화면 속 글자가 깨져 있어 어둡게 톤을 입히고 왼쪽을 덮습니다.
+            첫 화면 이미지라 lazy 를 쓰지 않고 우선 로딩합니다. */}
+        <img
+          src="/soc-center-1920.jpg"
+          srcSet="/soc-center-960.jpg 960w, /soc-center-1920.jpg 1920w"
+          sizes="100vw"
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+          className="lf-zoom absolute inset-0 h-full w-full object-cover object-[72%_50%] [filter:saturate(.75)_brightness(.78)]"
         />
-        <HeroOrbit />
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,13,.6)_0%,rgba(5,7,13,.85)_60%,#05070d_100%)] md:bg-[linear-gradient(90deg,#05070d_0%,rgba(5,7,13,.92)_32%,rgba(5,7,13,.5)_62%,rgba(5,7,13,.25)_100%)]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,13,.5)_0%,transparent_22%,transparent_75%,#05070d_100%)]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-accent/[.08] mix-blend-color" />
+        <div aria-hidden="true" className="lf-scan absolute inset-x-0 top-0 h-[90px] bg-[linear-gradient(180deg,transparent,rgba(45,212,191,.10),transparent)]" />
+        <div className="absolute bottom-10 right-6 hidden items-center gap-2.5 rounded-full border border-accent/40 bg-canvas/70 px-[18px] py-2.5 font-mono text-[12px] tracking-[0.1em] text-fg md:flex lg:right-16">
+          <span className="lf-node h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_#2dd4bf]" aria-hidden="true" />
+          SOC · LIVE MONITORING
+        </div>
         <div className="container-page relative pb-28 pt-32 lg:pt-36">
           <p className="lf-rise m-0 inline-flex items-center gap-2.5 rounded-full border border-accent/35 px-4 py-2 font-mono text-[13px] tracking-[0.14em] text-accent">
             <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
@@ -516,63 +457,6 @@ export default function HomeLanding() {
               </Link>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* SOC 사진 섹션 (Claude 디자인 시안 "AI 보안 관제센터 — 사진 섹션").
-          사진은 AI 생성 이미지라 화면 속 글자가 깨져 있어, 어둡게 톤을 입히고 왼쪽을
-          덮어 글자가 읽히지 않게 둡니다. 생성 도구 표시(✦)는 잘라낸 상태입니다. */}
-      <section aria-labelledby="soc-title" className="relative overflow-hidden bg-canvas">
-        <img
-          src="/soc-center-1920.jpg"
-          srcSet="/soc-center-960.jpg 960w, /soc-center-1920.jpg 1920w"
-          sizes="100vw"
-          alt="LunarFlux AI 보안 관제센터에서 엔지니어가 대형 관제 화면과 모니터로 위협을 감시하는 모습"
-          loading="lazy"
-          decoding="async"
-          className="lf-zoom absolute inset-0 h-full w-full object-cover object-[70%_50%] [filter:saturate(.75)_brightness(.8)]"
-        />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,13,.55)_0%,rgba(5,7,13,.9)_55%,#05070d_100%)] md:bg-[linear-gradient(90deg,#05070d_0%,rgba(5,7,13,.92)_30%,rgba(5,7,13,.45)_60%,rgba(5,7,13,.2)_100%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,#05070d_0%,transparent_18%,transparent_78%,#05070d_100%)]" />
-        <div className="absolute inset-0 bg-accent/[.08] mix-blend-color" />
-        <div aria-hidden="true" className="lf-scan absolute inset-x-0 top-0 h-[90px] bg-[linear-gradient(180deg,transparent,rgba(45,212,191,.10),transparent)]" />
-
-        <div className="container-page relative py-40 md:py-44">
-          <div className="max-w-[560px]">
-            <p className={MONO}>24/7 AI SECURITY OPERATIONS CENTER</p>
-            <h2 id="soc-title" className={SECTION_H2}>
-              AI가 먼저 보고,
-              <br />
-              관제센터가 지킵니다.
-            </h2>
-            <p className="mt-5 break-keep text-[15px] leading-[1.7] text-[#b4c2d6]">
-              AI 데이터센터 바로 옆 관제센터에서 GPU 서버와 고객 네트워크를 24시간 지켜봅니다. AI가 위협을 먼저
-              걸러내고, 보안 엔지니어가 판단과 대응을 맡습니다.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              {[
-                { v: '24/7', l: '무중단 AI 관제', c: 'border-accent/35 text-accent' },
-                { v: '51,977', l: 'IDS 시그니처', c: 'border-accent-2/35 text-accent-2' },
-                { v: '0', l: '데이터 외부 전송', c: 'border-white/20 text-fg' },
-              ].map((s) => (
-                <div key={s.l} className={`rounded-[14px] border bg-canvas/60 px-[18px] py-3.5 backdrop-blur-sm ${s.c}`}>
-                  <div className="text-[26px] font-black leading-none">{s.v}</div>
-                  <div className="mt-1.5 text-[12px] text-fg-muted">{s.l}</div>
-                </div>
-              ))}
-            </div>
-            <Link
-              href="/services/ai-security/"
-              className="mt-8 inline-block text-[15px] font-bold text-accent hover:text-accent-2"
-            >
-              AI 보안 관제 자세히 보기 →
-            </Link>
-          </div>
-        </div>
-
-        <div className="absolute bottom-10 right-6 hidden items-center gap-2.5 rounded-full border border-accent/40 bg-canvas/70 px-[18px] py-2.5 font-mono text-[12px] tracking-[0.1em] text-fg md:flex lg:right-16">
-          <span className="lf-node h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_#2dd4bf]" />
-          SOC · LIVE MONITORING
         </div>
       </section>
 
