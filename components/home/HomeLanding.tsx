@@ -85,26 +85,26 @@ function HeroOrbit() {
       className="pointer-events-none absolute -right-32 top-4 hidden h-[860px] w-[860px] lg:block"
     >
       <g className="lf-orbit">
-        <circle cx="400" cy="400" r="330" fill="none" stroke="rgba(52,211,153,.22)" />
-        <circle cx="400" cy="70" r="6" fill="#34d399" />
-        <circle cx="730" cy="400" r="4" fill="#22d3ee" />
+        <circle cx="400" cy="400" r="330" fill="none" stroke="rgba(45,212,191,.22)" />
+        <circle cx="400" cy="70" r="6" fill="#2dd4bf" />
+        <circle cx="730" cy="400" r="4" fill="#60a5fa" />
       </g>
       <g className="lf-orbit2">
-        <circle cx="400" cy="400" r="240" fill="none" stroke="rgba(34,211,238,.25)" strokeDasharray="2 8" />
-        <circle cx="160" cy="400" r="5" fill="#22d3ee" />
-        <circle cx="400" cy="640" r="5" fill="#34d399" />
+        <circle cx="400" cy="400" r="240" fill="none" stroke="rgba(96,165,250,.25)" strokeDasharray="2 8" />
+        <circle cx="160" cy="400" r="5" fill="#60a5fa" />
+        <circle cx="400" cy="640" r="5" fill="#2dd4bf" />
       </g>
       <circle cx="400" cy="400" r="150" fill="none" stroke="rgba(255,255,255,.12)" />
       <path
         className="lf-flow"
         d="M400 250 C520 300 560 420 400 550 C260 470 250 320 400 250Z"
         fill="none"
-        stroke="#34d399"
+        stroke="#2dd4bf"
         strokeWidth="1.5"
       />
-      <circle className="lf-node" cx="400" cy="250" r="7" fill="#34d399" />
-      <circle className="lf-node" cx="530" cy="430" r="6" fill="#22d3ee" style={{ animationDelay: '.8s' }} />
-      <circle className="lf-node" cx="300" cy="420" r="6" fill="#34d399" style={{ animationDelay: '1.6s' }} />
+      <circle className="lf-node" cx="400" cy="250" r="7" fill="#2dd4bf" />
+      <circle className="lf-node" cx="530" cy="430" r="6" fill="#60a5fa" style={{ animationDelay: '.8s' }} />
+      <circle className="lf-node" cx="300" cy="420" r="6" fill="#2dd4bf" style={{ animationDelay: '1.6s' }} />
       <text
         x="400"
         y="408"
@@ -165,7 +165,7 @@ function RackFront({ kind }: { kind: RackKind }) {
         >
           <div className="flex items-center gap-1">
             <span
-              className={`lf-led h-1.5 w-1.5 rounded-full ${hot ? 'bg-accent shadow-[0_0_6px_#34d399]' : 'bg-accent-2'}`}
+              className={`lf-led h-1.5 w-1.5 rounded-full ${hot ? 'bg-accent shadow-[0_0_6px_#2dd4bf]' : 'bg-accent-2'}`}
               style={{ animationDelay: `${(i * 0.53) % 1.6}s` }}
             />
             <span className="lf-led h-1.5 w-1.5 rounded-full bg-accent/60" style={{ animationDelay: `${(i * 0.29 + 0.4) % 1.6}s` }} />
@@ -204,7 +204,7 @@ function Rack({ x, kind, label }: { x: number; kind: RackKind; label: string }) 
       {/* 앞면 */}
       <div
         className={`absolute inset-0 flex flex-col gap-[5px] overflow-hidden rounded-[6px] border bg-[#0a1322] p-2 ${edge} ${
-          hot ? 'shadow-[0_0_40px_rgba(52,211,153,.35)]' : ''
+          hot ? 'shadow-[0_0_40px_rgba(45,212,191,.35)]' : ''
         }`}
         style={{ transform: `translateZ(${RACK_D / 2}px)` }}
       >
@@ -212,8 +212,8 @@ function Rack({ x, kind, label }: { x: number; kind: RackKind; label: string }) 
         <div
           className={`lf-beam pointer-events-none absolute inset-x-0 top-0 h-8 ${
             hot
-              ? 'bg-[linear-gradient(180deg,transparent,rgba(52,211,153,.45),transparent)]'
-              : 'bg-[linear-gradient(180deg,transparent,rgba(34,211,238,.22),transparent)]'
+              ? 'bg-[linear-gradient(180deg,transparent,rgba(45,212,191,.45),transparent)]'
+              : 'bg-[linear-gradient(180deg,transparent,rgba(96,165,250,.22),transparent)]'
           }`}
           style={{ animationDelay: `${(x + 172) / 172}s` }}
         />
@@ -244,7 +244,7 @@ function Rack({ x, kind, label }: { x: number; kind: RackKind; label: string }) 
         [0.18, 0.5, 0.82].map((p, i) => (
           <span
             key={p}
-            className="lf-air absolute h-16 w-[2px] rounded-full bg-[linear-gradient(0deg,transparent,rgba(34,211,238,.8))]"
+            className="lf-air absolute h-16 w-[2px] rounded-full bg-[linear-gradient(0deg,transparent,rgba(96,165,250,.8))]"
             style={{
               left: `${p * 100}%`,
               bottom: 0,
@@ -261,7 +261,7 @@ function RackVisual() {
   return (
     <div
       aria-hidden="true"
-      className="relative h-[460px] min-w-0 flex-[1_1_480px] overflow-hidden rounded-3xl border border-line bg-[radial-gradient(ellipse_70%_55%_at_50%_70%,rgba(52,211,153,.14),transparent_70%),#0a101c] transition-[border-color] duration-300 hover:border-accent"
+      className="relative h-[460px] min-w-0 flex-[1_1_480px] overflow-hidden rounded-3xl border border-line bg-[radial-gradient(ellipse_70%_55%_at_50%_70%,rgba(45,212,191,.14),transparent_70%),#0a101c] transition-[border-color] duration-300 hover:border-accent"
     >
       <p className="absolute left-7 top-6 z-10 m-0 font-mono text-[12px] tracking-[0.12em] text-accent">
         RACK POWER · 40kW · ONLINE
@@ -284,7 +284,7 @@ function RackVisual() {
         <div className="lf-sway absolute inset-0 [transform-style:preserve-3d]" style={{ top: 30 }}>
           {/* 바닥 격자 */}
           <div
-            className="absolute left-1/2 top-1/2 h-[420px] w-[720px] -translate-x-1/2 -translate-y-1/2 bg-[linear-gradient(rgba(52,211,153,.14)_1px,transparent_1px),linear-gradient(90deg,rgba(52,211,153,.14)_1px,transparent_1px)] bg-[size:36px_36px] [mask-image:radial-gradient(ellipse_at_center,#000_35%,transparent_70%)]"
+            className="absolute left-1/2 top-1/2 h-[420px] w-[720px] -translate-x-1/2 -translate-y-1/2 bg-[linear-gradient(rgba(45,212,191,.14)_1px,transparent_1px),linear-gradient(90deg,rgba(45,212,191,.14)_1px,transparent_1px)] bg-[size:36px_36px] [mask-image:radial-gradient(ellipse_at_center,#000_35%,transparent_70%)]"
             style={{ transform: `translateY(${RACK_H / 2}px) rotateX(90deg)` }}
           />
           {RACKS.map((r) => (
@@ -303,7 +303,7 @@ export default function HomeLanding() {
       <section className="relative min-h-[760px] overflow-hidden lg:min-h-[820px]">
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(rgba(52,211,153,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(52,211,153,.06)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_70%_60%_at_70%_40%,#000_30%,transparent_75%)]"
+          className="absolute inset-0 bg-[linear-gradient(rgba(45,212,191,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(45,212,191,.06)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_70%_60%_at_70%_40%,#000_30%,transparent_75%)]"
         />
         <HeroOrbit />
         <div className="container-page relative pb-28 pt-32 lg:pt-36">
@@ -473,7 +473,7 @@ export default function HomeLanding() {
       </section>
 
       {/* CTA */}
-      <section className="border-t border-line bg-[radial-gradient(ellipse_60%_80%_at_50%_100%,rgba(52,211,153,.18),transparent_70%)]">
+      <section className="border-t border-line bg-[radial-gradient(ellipse_60%_80%_at_50%_100%,rgba(45,212,191,.18),transparent_70%)]">
         <div className="container-page max-w-[1000px] py-36 text-center">
           <h2 className="break-keep text-[clamp(2.125rem,4.5vw,3.25rem)] font-black leading-[1.05] tracking-[-0.04em]">
             AI 인프라와 보안,

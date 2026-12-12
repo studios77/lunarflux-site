@@ -236,7 +236,7 @@ export default function ServiceDetailPage({ s }: { s: ServiceData }) {
                     key={plan.name}
                     className={`relative flex flex-col rounded-xl px-5 pb-6 pt-7 ${
                       plan.popular
-                        ? 'border-[1.5px] border-accent bg-gradient-to-b from-accent/12 to-surface shadow-[0_0_32px_rgba(52,211,153,0.18)]'
+                        ? 'border-[1.5px] border-accent bg-gradient-to-b from-accent/12 to-surface shadow-[0_0_32px_rgba(45,212,191,0.18)]'
                         : 'border border-line bg-surface'
                     }`}
                   >
@@ -299,7 +299,7 @@ export default function ServiceDetailPage({ s }: { s: ServiceData }) {
             <div className="flex flex-col items-stretch justify-center gap-4 sm:flex-row">
               <Link
                 href="/contact"
-                className="rounded bg-accent px-9 py-3.5 font-mono text-meta font-medium tracking-[0.06em] text-canvas shadow-[0_0_30px_rgba(52,211,153,0.3)] transition-colors hover:bg-accent-2"
+                className="rounded bg-accent px-9 py-3.5 font-mono text-meta font-medium tracking-[0.06em] text-canvas shadow-[0_0_30px_rgba(45,212,191,0.3)] transition-colors hover:bg-accent-2"
               >
                 {s.cta}
               </Link>
