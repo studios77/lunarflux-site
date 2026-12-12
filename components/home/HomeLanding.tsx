@@ -84,49 +84,80 @@ function PillarIcon({ kind }: { kind: Pillar['icon'] }) {
   return <svg {...common}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>
 }
 
+/*
+ * 히어로 3D 구체 (Claude 디자인 시안 "히어로 — 3D 궤도 구체").
+ * 경선 6개·위선 5개 고리로 만든 와이어프레임 구가 천천히 돌고, 기울어진 궤도 2개
+ * 위를 빛나는 노드가 돕니다. CSS 3D 만 써서 JS 가 없습니다.
+ * perspective 는 회전하는 요소(.lf-globe)의 바로 부모에 있어야 합니다.
+ */
+const MERIDIANS = [0, 30, 60, 90, 120, 150]
+const PARALLELS = [
+  { z: 0, s: 1, a: 0.5 },
+  { z: 95, s: 0.866, a: 0.3 },
+  { z: -95, s: 0.866, a: 0.3 },
+  { z: 155, s: 0.58, a: 0.2 },
+  { z: -155, s: 0.58, a: 0.2 },
+]
+
 function HeroOrbit() {
   return (
-    <svg
+    <div
       aria-hidden="true"
-      viewBox="0 0 800 800"
-      className="pointer-events-none absolute -right-32 top-4 hidden h-[860px] w-[860px] lg:block"
+      className="pointer-events-none absolute right-[-40px] top-[60px] hidden h-[620px] w-[620px] origin-top-right scale-[.8] [perspective:1400px] lg:block xl:right-0 xl:scale-100"
     >
-      <g className="lf-orbit">
-        <circle cx="400" cy="400" r="330" fill="none" stroke="rgba(45,212,191,.22)" />
-        <circle cx="400" cy="70" r="6" fill="#2dd4bf" />
-        <circle cx="730" cy="400" r="4" fill="#60a5fa" />
-      </g>
-      <g className="lf-orbit2">
-        <circle cx="400" cy="400" r="240" fill="none" stroke="rgba(96,165,250,.25)" strokeDasharray="2 8" />
-        <circle cx="160" cy="400" r="5" fill="#60a5fa" />
-        <circle cx="400" cy="640" r="5" fill="#2dd4bf" />
-      </g>
-      <circle cx="400" cy="400" r="150" fill="none" stroke="rgba(255,255,255,.12)" />
-      <path
-        className="lf-flow"
-        d="M400 250 C520 300 560 420 400 550 C260 470 250 320 400 250Z"
-        fill="none"
-        stroke="#2dd4bf"
-        strokeWidth="1.5"
-      />
-      <circle className="lf-node" cx="400" cy="250" r="7" fill="#2dd4bf" />
-      <circle className="lf-node" cx="530" cy="430" r="6" fill="#60a5fa" style={{ animationDelay: '.8s' }} />
-      <circle className="lf-node" cx="300" cy="420" r="6" fill="#2dd4bf" style={{ animationDelay: '1.6s' }} />
-      <text
-        x="400"
-        y="408"
-        textAnchor="middle"
-        fill="#e8eef7"
-        fontFamily="JetBrains Mono, monospace"
-        fontSize="15"
-        letterSpacing="3"
-      >
+      {/* 뒤쪽 빛 번짐 */}
+      <div className="absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(45,212,191,.22),rgba(96,165,250,.06)_45%,transparent_70%)] blur-[30px]" />
+
+      <div className="lf-globe absolute left-1/2 top-1/2 -ml-[190px] -mt-[190px] h-[380px] w-[380px]">
+        {MERIDIANS.map((deg) => (
+          <div
+            key={deg}
+            className="absolute inset-0 rounded-full border"
+            style={{
+              borderColor: `rgba(45,212,191,${deg % 90 === 0 ? 0.55 : 0.35})`,
+              transform: `rotateY(${deg}deg)`,
+            }}
+          />
+        ))}
+        {PARALLELS.map((p) => (
+          <div
+            key={p.z}
+            className="absolute inset-0 rounded-full border"
+            style={{
+              borderColor: `rgba(96,165,250,${p.a})`,
+              transform: `rotateX(90deg) translateZ(${p.z}px) scale(${p.s})`,
+            }}
+          />
+        ))}
+
+        {/* 기울어진 궤도 1 */}
+        <div className="absolute inset-[-70px] [transform-style:preserve-3d]" style={{ transform: 'rotateX(72deg) rotateY(-12deg)' }}>
+          <div className="lf-orbit-a absolute inset-0">
+            <div className="absolute inset-0 rounded-full border-[1.5px] border-dashed border-accent/60" />
+            <div className="absolute left-1/2 top-[-9px] -ml-[9px] h-[18px] w-[18px] rounded-full bg-accent shadow-[0_0_18px_#2dd4bf,0_0_40px_rgba(45,212,191,.6)]" />
+            <div className="absolute bottom-[-6px] left-1/2 -ml-[6px] h-3 w-3 rounded-full bg-accent-2 shadow-[0_0_14px_#60a5fa]" />
+          </div>
+        </div>
+
+        {/* 기울어진 궤도 2 */}
+        <div className="absolute inset-[-130px] [transform-style:preserve-3d]" style={{ transform: 'rotateX(64deg) rotateY(28deg)' }}>
+          <div className="lf-orbit-b absolute inset-0">
+            <div className="absolute inset-0 rounded-full border border-accent-2/35" />
+            <div className="absolute right-[-7px] top-1/2 -mt-[7px] h-3.5 w-3.5 rounded-full bg-accent-2 shadow-[0_0_16px_#60a5fa]" />
+            <div className="absolute left-[-5px] top-1/2 -mt-[5px] h-2.5 w-2.5 rounded-full bg-accent shadow-[0_0_12px_#2dd4bf]" />
+          </div>
+        </div>
+      </div>
+
+      {/* 중심 코어 */}
+      <div className="lf-core absolute left-1/2 top-1/2 -ml-[60px] -mt-[60px] h-[120px] w-[120px] rounded-full bg-[radial-gradient(circle_at_35%_30%,#e6fffb,#2dd4bf_35%,rgba(45,212,191,.15)_70%,transparent_72%)] shadow-[0_0_80px_rgba(45,212,191,.55)]" />
+
+      <p className="absolute inset-x-0 bottom-[18px] m-0 text-center font-mono text-[13px] tracking-[0.3em] text-fg-muted">
         AI · SECURE · COMPUTE
-      </text>
-    </svg>
+      </p>
+    </div>
   )
 }
-
 /*
  * AIDC 3D 랙 장면. CSS 3D(perspective + preserve-3d)로 랙 3대를 상자로 세우고,
  * 장면 전체가 천천히 좌우로 돕니다. 왼쪽은 일반 랙(3~4kW), 가운데·오른쪽은
@@ -320,12 +351,12 @@ export default function HomeLanding() {
           </p>
           {/* 영문 슬로건 + 한글 검색어. 슬로건만 두면 h1 에 주력 검색어가 없어집니다. */}
           <h1 className="lf-rise mt-7 max-w-[820px] font-black tracking-[-0.045em] [animation-delay:.1s]">
-            <span className="block text-[clamp(2.5rem,6.5vw,4.5rem)] leading-[1.02]">
+            <span className="block text-[clamp(2.25rem,5.2vw,3.75rem)] leading-[1.02]">
               Securing
               <br />
               the AI Era.
             </span>
-            <span className="mt-6 block break-keep text-[clamp(1.125rem,2vw,1.5rem)] font-bold tracking-[-0.02em] text-fg-muted">
+            <span className="mt-6 block break-keep text-[clamp(1.0625rem,1.7vw,1.375rem)] font-bold tracking-[-0.02em] text-fg-muted">
               AI 코로케이션 · AI 보안 전문 기업
             </span>
           </h1>

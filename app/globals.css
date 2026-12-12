@@ -279,9 +279,19 @@ body::before {
 .lf-beam  { animation: lf-beam 3.8s linear infinite; }
 .lf-glow  { animation: glowPulse 2.8s ease-in-out infinite; }
 
+/* 홈 히어로 3D 구체: 경선·위선 고리로 만든 구가 천천히 돌고, 기울어진 궤도 위를 노드가 돕니다. */
+@keyframes lf-globe-spin { from { transform: rotateX(-18deg) rotateY(0); } to { transform: rotateX(-18deg) rotateY(360deg); } }
+@keyframes lf-orbit-z    { from { transform: rotateZ(0); } to { transform: rotateZ(360deg); } }
+@keyframes lf-core       { 0%, 100% { opacity: .75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+.lf-globe   { transform-style: preserve-3d; animation: lf-globe-spin 40s linear infinite; transform: rotateX(-18deg); }
+.lf-orbit-a { transform-style: preserve-3d; animation: lf-orbit-z 14s linear infinite; }
+.lf-orbit-b { transform-style: preserve-3d; animation: lf-orbit-z 22s linear infinite reverse; }
+.lf-core    { animation: lf-core 3.2s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   .lf-orbit, .lf-orbit2, .lf-node, .lf-flow, .lf-scan, .lf-marquee, .lf-rise,
-  .lf-sway, .lf-led, .lf-meter, .lf-air, .lf-beam, .lf-glow { animation: none !important; }
+  .lf-sway, .lf-led, .lf-meter, .lf-air, .lf-beam, .lf-glow,
+  .lf-globe, .lf-orbit-a, .lf-orbit-b, .lf-core { animation: none !important; }
 }
 
 /* 모션 최소화를 선호하는 사용자에게는 등장 애니메이션을 끕니다.
