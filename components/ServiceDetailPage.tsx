@@ -41,7 +41,19 @@ function SectionLabel({
   )
 }
 
-export default function ServiceDetailPage({ s }: { s: ServiceData }) {
+/**
+ * `extra` 는 마지막 상담 섹션 앞에 끼워 넣을 상품 전용 영역(요금제·신청서 등)입니다.
+ * `ctaHref` 를 주면 하단 버튼이 /contact 대신 그곳(예: '#order')으로 갑니다.
+ */
+export default function ServiceDetailPage({
+  s,
+  extra,
+  ctaHref = '/contact',
+}: {
+  s: ServiceData
+  extra?: React.ReactNode
+  ctaHref?: string
+}) {
   // 리뉴얼 중에는 18개 서비스 상세가 전부 안내 한 장으로 바뀝니다.
   // 서비스 내용과 JSON-LD 가 HTML 에 아예 담기지 않으므로, 주소를 직접
   // 쳐도 볼 수 없습니다. 라우트별로 막지 않고 여기 한 곳에서 처리합니다.
@@ -287,6 +299,8 @@ export default function ServiceDetailPage({ s }: { s: ServiceData }) {
           </section>
         )}
 
+        {extra}
+
         <section className={`bg-elev text-center ${SECTION}`}>
           <div className="container-page">
             <div className="mx-auto max-w-xl">
@@ -298,7 +312,7 @@ export default function ServiceDetailPage({ s }: { s: ServiceData }) {
             </p>
             <div className="flex flex-col items-stretch justify-center gap-4 sm:flex-row">
               <Link
-                href="/contact"
+                href={ctaHref}
                 className="rounded bg-accent px-9 py-3.5 font-mono text-meta font-medium tracking-[0.06em] text-canvas shadow-[0_0_30px_rgba(45,212,191,0.3)] transition-colors hover:bg-accent-2"
               >
                 {s.cta}

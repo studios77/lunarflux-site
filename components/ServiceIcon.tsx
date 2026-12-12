@@ -25,6 +25,12 @@ const PATHS: Record<string, React.ReactNode> = {
       <path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3" />
     </>
   ),
+  'ai-hosting': (
+    <>
+      <rect x="3" y="4" width="18" height="12" rx="2" />
+      <path d="M8 20h8M12 16v4M8.5 10.5l2 2 4-4" />
+    </>
+  ),
   'managed-service': (
     <>
       <circle cx="12" cy="12" r="3" />
