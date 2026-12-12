@@ -336,7 +336,7 @@ export default function HomeLanding() {
           alt=""
           fetchPriority="high"
           decoding="async"
-          className="lf-zoom absolute inset-0 h-full w-full origin-[92%_40%] object-cover object-[65%_50%] md:object-[92%_50%] [filter:saturate(.8)_brightness(.7)]"
+          className="lf-zoom absolute inset-0 h-full w-full object-cover object-[65%_50%] [filter:saturate(.8)_brightness(.7)]"
         />
         <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,13,.6)_0%,rgba(5,7,13,.85)_60%,#05070d_100%)] md:bg-[linear-gradient(90deg,#05070d_0%,rgba(5,7,13,.92)_32%,rgba(5,7,13,.5)_62%,rgba(5,7,13,.25)_100%)]" />
         <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,13,.5)_0%,transparent_22%,transparent_75%,#05070d_100%)]" />
