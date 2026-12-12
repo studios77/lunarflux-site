@@ -519,6 +519,63 @@ export default function HomeLanding() {
         </div>
       </section>
 
+      {/* SOC 사진 섹션 (Claude 디자인 시안 "AI 보안 관제센터 — 사진 섹션").
+          사진은 AI 생성 이미지라 화면 속 글자가 깨져 있어, 어둡게 톤을 입히고 왼쪽을
+          덮어 글자가 읽히지 않게 둡니다. 생성 도구 표시(✦)는 잘라낸 상태입니다. */}
+      <section aria-labelledby="soc-title" className="relative overflow-hidden bg-canvas">
+        <img
+          src="/soc-center-1920.jpg"
+          srcSet="/soc-center-960.jpg 960w, /soc-center-1920.jpg 1920w"
+          sizes="100vw"
+          alt="LunarFlux AI 보안 관제센터에서 엔지니어가 대형 관제 화면과 모니터로 위협을 감시하는 모습"
+          loading="lazy"
+          decoding="async"
+          className="lf-zoom absolute inset-0 h-full w-full object-cover object-[70%_50%] [filter:saturate(.75)_brightness(.8)]"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,13,.55)_0%,rgba(5,7,13,.9)_55%,#05070d_100%)] md:bg-[linear-gradient(90deg,#05070d_0%,rgba(5,7,13,.92)_30%,rgba(5,7,13,.45)_60%,rgba(5,7,13,.2)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,#05070d_0%,transparent_18%,transparent_78%,#05070d_100%)]" />
+        <div className="absolute inset-0 bg-accent/[.08] mix-blend-color" />
+        <div aria-hidden="true" className="lf-scan absolute inset-x-0 top-0 h-[90px] bg-[linear-gradient(180deg,transparent,rgba(45,212,191,.10),transparent)]" />
+
+        <div className="container-page relative py-40 md:py-44">
+          <div className="max-w-[560px]">
+            <p className={MONO}>24/7 AI SECURITY OPERATIONS CENTER</p>
+            <h2 id="soc-title" className={SECTION_H2}>
+              AI가 먼저 보고,
+              <br />
+              관제센터가 지킵니다.
+            </h2>
+            <p className="mt-5 break-keep text-[15px] leading-[1.7] text-[#b4c2d6]">
+              AI 데이터센터 바로 옆 관제센터에서 GPU 서버와 고객 네트워크를 24시간 지켜봅니다. AI가 위협을 먼저
+              걸러내고, 보안 엔지니어가 판단과 대응을 맡습니다.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              {[
+                { v: '24/7', l: '무중단 AI 관제', c: 'border-accent/35 text-accent' },
+                { v: '51,977', l: 'IDS 시그니처', c: 'border-accent-2/35 text-accent-2' },
+                { v: '0', l: '데이터 외부 전송', c: 'border-white/20 text-fg' },
+              ].map((s) => (
+                <div key={s.l} className={`rounded-[14px] border bg-canvas/60 px-[18px] py-3.5 backdrop-blur-sm ${s.c}`}>
+                  <div className="text-[26px] font-black leading-none">{s.v}</div>
+                  <div className="mt-1.5 text-[12px] text-fg-muted">{s.l}</div>
+                </div>
+              ))}
+            </div>
+            <Link
+              href="/services/ai-security/"
+              className="mt-8 inline-block text-[15px] font-bold text-accent hover:text-accent-2"
+            >
+              AI 보안 관제 자세히 보기 →
+            </Link>
+          </div>
+        </div>
+
+        <div className="absolute bottom-10 right-6 hidden items-center gap-2.5 rounded-full border border-accent/40 bg-canvas/70 px-[18px] py-2.5 font-mono text-[12px] tracking-[0.1em] text-fg md:flex lg:right-16">
+          <span className="lf-node h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_#2dd4bf]" />
+          SOC · LIVE MONITORING
+        </div>
+      </section>
+
       {/* 03 GUARD */}
       <section id="guard" className="container-page flex flex-wrap items-center gap-16 py-32">
         <div className="min-w-0 flex-[1_1_520px] rounded-3xl border border-line bg-elev p-7 font-mono text-[13px]">

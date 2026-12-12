@@ -288,10 +288,14 @@ body::before {
 .lf-orbit-b { transform-style: preserve-3d; animation: lf-orbit-z 22s linear infinite reverse; }
 .lf-core    { animation: lf-core 3.2s ease-in-out infinite; }
 
+/* 홈 SOC 사진 섹션: 사진이 아주 천천히 확대·축소되는 켄 번스 효과 */
+@keyframes lf-zoom { from { transform: scale(1.04); } to { transform: scale(1.12); } }
+.lf-zoom { animation: lf-zoom 24s ease-in-out infinite alternate; }
+
 @media (prefers-reduced-motion: reduce) {
   .lf-orbit, .lf-orbit2, .lf-node, .lf-flow, .lf-scan, .lf-marquee, .lf-rise,
   .lf-sway, .lf-led, .lf-meter, .lf-air, .lf-beam, .lf-glow,
-  .lf-globe, .lf-orbit-a, .lf-orbit-b, .lf-core { animation: none !important; }
+  .lf-globe, .lf-orbit-a, .lf-orbit-b, .lf-core, .lf-zoom { animation: none !important; }
 }
 
 /* 모션 최소화를 선호하는 사용자에게는 등장 애니메이션을 끕니다.
