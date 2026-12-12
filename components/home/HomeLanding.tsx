@@ -15,7 +15,7 @@ import Link from 'next/link'
 
 const MONO = 'font-mono text-meta tracking-[0.14em] text-accent'
 const SECTION_H2 =
-  'mt-4 break-keep text-[clamp(2.25rem,4.5vw,3.25rem)] font-black leading-[1.1] tracking-[-0.035em]'
+  'mt-4 break-keep text-[clamp(1.875rem,3.6vw,2.625rem)] font-black leading-[1.1] tracking-[-0.035em]'
 
 const MARQUEE = [
   'AIDC COLOCATION',
@@ -167,29 +167,29 @@ export default function HomeLanding() {
           </p>
           {/* 영문 슬로건 + 한글 검색어. 슬로건만 두면 h1 에 주력 검색어가 없어집니다. */}
           <h1 className="lf-rise mt-7 max-w-[820px] font-black tracking-[-0.045em] [animation-delay:.1s]">
-            <span className="block text-[clamp(3rem,8vw,5.5rem)] leading-[1.02]">
+            <span className="block text-[clamp(2.5rem,6.5vw,4.5rem)] leading-[1.02]">
               Securing
               <br />
               the AI Era.
             </span>
-            <span className="mt-6 block break-keep text-[clamp(1.25rem,2.4vw,1.75rem)] font-bold tracking-[-0.02em] text-fg-muted">
+            <span className="mt-6 block break-keep text-[clamp(1.125rem,2vw,1.5rem)] font-bold tracking-[-0.02em] text-fg-muted">
               AI 코로케이션 · AI 보안 전문 기업
             </span>
           </h1>
-          <p className="lf-rise mt-6 max-w-[600px] break-keep text-[clamp(1.0625rem,1.6vw,1.3125rem)] leading-[1.6] text-fg-muted [animation-delay:.2s]">
+          <p className="lf-rise mt-6 max-w-[600px] break-keep text-[clamp(1rem,1.4vw,1.125rem)] leading-[1.6] text-fg-muted [animation-delay:.2s]">
             GPU 서버가 머무는 AI 데이터센터부터, AI가 지키는 보안 관제까지. LunarFlux AI는 AI 인프라와 AI 보안을 한
             플랫폼으로 운영합니다.
           </p>
           <div className="lf-rise mt-11 flex flex-wrap gap-3.5 [animation-delay:.3s]">
             <Link
               href="/services/aidc/"
-              className="rounded-full bg-accent px-7 py-[18px] text-[16px] font-bold text-canvas transition-colors hover:bg-accent-2"
+              className="rounded-full bg-accent px-7 py-[18px] text-[15px] font-bold text-canvas transition-colors hover:bg-accent-2"
             >
               AI 코로케이션 알아보기 →
             </Link>
             <a
               href="#platform"
-              className="rounded-full border border-white/25 px-7 py-[18px] text-[16px] font-semibold text-fg transition-colors hover:border-accent hover:text-accent"
+              className="rounded-full border border-white/25 px-7 py-[18px] text-[15px] font-semibold text-fg transition-colors hover:border-accent hover:text-accent"
             >
               AI 보안 플랫폼
             </a>
@@ -214,11 +214,11 @@ export default function HomeLanding() {
         <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-line lg:grid-cols-4">
           {STATS.map((s) => (
             <div key={s.label} className="bg-canvas px-5 py-7 sm:px-7 sm:py-9">
-              <p className="m-0 text-[clamp(2.25rem,6vw,3.5rem)] font-extrabold leading-none tracking-[-0.04em]">
+              <p className="m-0 text-[clamp(2rem,5vw,3rem)] font-extrabold leading-none tracking-[-0.04em]">
                 {s.value}
-                {s.unit && <span className="text-[28px] text-accent">{s.unit}</span>}
+                {s.unit && <span className="text-[24px] text-accent">{s.unit}</span>}
               </p>
-              <p className="mt-3 break-keep text-[15px] text-fg-muted">{s.label}</p>
+              <p className="mt-3 break-keep text-[14px] text-fg-muted">{s.label}</p>
             </div>
           ))}
         </div>
@@ -229,19 +229,19 @@ export default function HomeLanding() {
         <div className="min-w-0 flex-[1_1_480px]">
           <p className={MONO}>01 — AI INFRASTRUCTURE</p>
           <h2 className={SECTION_H2}>AIDC 코로케이션</h2>
-          <p className="mt-6 break-keep text-[clamp(1.0625rem,1.5vw,1.1875rem)] leading-[1.7] text-fg-muted">
+          <p className="mt-6 break-keep text-[clamp(1rem,1.3vw,1.0625rem)] leading-[1.7] text-fg-muted">
             보유한 GPU 서버를 AI 전용 데이터센터에 입주시키세요. 일반 랙(3~4kW)으로는 감당할 수 없는 고밀도 GPU 장비를
             위한 고전력 상면과 전용 냉각을 제공합니다.
           </p>
           <ul className="mt-9 grid list-none grid-cols-2 gap-x-6 gap-y-[18px] p-0">
             {COLO_POINTS.map((p) => (
               <li key={p.title} className="border-t border-white/12 pt-3.5">
-                <b className="block text-[17px]">{p.title}</b>
-                <span className="text-[15px] text-fg-muted">{p.desc}</span>
+                <b className="block text-[15px]">{p.title}</b>
+                <span className="text-[14px] text-fg-muted">{p.desc}</span>
               </li>
             ))}
           </ul>
-          <Link href="/services/aidc/" className="mt-10 inline-block text-[16px] font-bold text-accent hover:text-accent-2">
+          <Link href="/services/aidc/" className="mt-10 inline-block text-[15px] font-bold text-accent hover:text-accent-2">
             AIDC 코로케이션 자세히 보기 →
           </Link>
         </div>
@@ -258,7 +258,7 @@ export default function HomeLanding() {
               <br />
               하나의 AI 보안 플랫폼
             </h2>
-            <p className="m-0 max-w-[400px] break-keep text-[17px] leading-[1.7] text-fg-muted">
+            <p className="m-0 max-w-[400px] break-keep text-[15px] leading-[1.7] text-fg-muted">
               네 개의 보안 축을 AI가 연결해 탐지·분석·차단을 자동으로 이어갑니다.
             </p>
           </div>
@@ -270,8 +270,8 @@ export default function HomeLanding() {
                 className="block rounded-[20px] lg:min-h-[260px] border border-line p-8 text-fg transition-[transform,border-color,background-color] duration-300 hover:-translate-y-1.5 hover:border-accent hover:bg-surface"
               >
                 <PillarIcon kind={p.icon} />
-                <h3 className="mt-7 text-[22px] font-extrabold">{p.title}</h3>
-                <p className="mt-3 break-keep text-[15px] leading-[1.65] text-fg-muted">{p.desc}</p>
+                <h3 className="mt-7 text-[19px] font-extrabold">{p.title}</h3>
+                <p className="mt-3 break-keep text-[14px] leading-[1.65] text-fg-muted">{p.desc}</p>
               </Link>
             ))}
           </div>
@@ -300,13 +300,13 @@ export default function HomeLanding() {
         <div className="min-w-0 flex-[1_1_420px]">
           <p className={MONO}>03 — FLAGSHIP</p>
           <h2 className={SECTION_H2}>Lunarflux Guard</h2>
-          <p className="mt-6 break-keep text-[clamp(1.0625rem,1.5vw,1.1875rem)] leading-[1.7] text-fg-muted">
+          <p className="mt-6 break-keep text-[clamp(1rem,1.3vw,1.0625rem)] leading-[1.7] text-fg-muted">
             차세대 방화벽과 웹 방화벽, 로컬 AI를 한 대에 융합한 자체 개발 어플라이언스. 에이전트 설치 없이 L2 투명
             인라인으로 배치하고, 위협 브리핑은 온프레미스 sLLM이 만듭니다.
           </p>
           <Link
             href="/services/lunarflux-guard/"
-            className="mt-9 inline-block text-[16px] font-bold text-accent hover:text-accent-2"
+            className="mt-9 inline-block text-[15px] font-bold text-accent hover:text-accent-2"
           >
             제품 자세히 보기 →
           </Link>
@@ -317,7 +317,7 @@ export default function HomeLanding() {
       <section aria-label="서버 운영" className="container-page pb-32">
         <div className="flex flex-wrap items-center gap-5 rounded-[20px] border border-line px-9 py-8">
           <p className="m-0 font-mono text-meta tracking-[0.14em] text-fg-subtle">SERVER OPERATIONS</p>
-          <p className="m-0 flex-[1_1_400px] break-keep text-[17px] text-fg-muted">
+          <p className="m-0 flex-[1_1_400px] break-keep text-[15px] text-fg-muted">
             서버 임대 · 위탁운영 · 서버/DB 이중화 · 장애 복구 및 이전까지 함께 운영합니다.
           </p>
           <Link href="/services/managed-service/" className="font-bold text-accent hover:text-accent-2">
@@ -329,24 +329,24 @@ export default function HomeLanding() {
       {/* CTA */}
       <section className="border-t border-line bg-[radial-gradient(ellipse_60%_80%_at_50%_100%,rgba(52,211,153,.18),transparent_70%)]">
         <div className="container-page max-w-[1000px] py-36 text-center">
-          <h2 className="break-keep text-[clamp(2.5rem,5.5vw,4rem)] font-black leading-[1.05] tracking-[-0.04em]">
+          <h2 className="break-keep text-[clamp(2.125rem,4.5vw,3.25rem)] font-black leading-[1.05] tracking-[-0.04em]">
             AI 인프라와 보안,
             <br />
             한 팀에 맡기세요.
           </h2>
-          <p className="mx-auto mt-6 max-w-[560px] break-keep text-[19px] leading-[1.6] text-fg-muted">
+          <p className="mx-auto mt-6 max-w-[560px] break-keep text-[17px] leading-[1.6] text-fg-muted">
             GPU 상면 견적부터 보안 진단까지, 전문가가 직접 답합니다.
           </p>
           <div className="mt-11 flex flex-wrap justify-center gap-3.5">
             <Link
               href="/contact/"
-              className="rounded-full bg-accent px-8 py-5 text-[17px] font-bold text-canvas transition-colors hover:bg-accent-2"
+              className="rounded-full bg-accent px-8 py-5 text-[15px] font-bold text-canvas transition-colors hover:bg-accent-2"
             >
               무료 상담 신청
             </Link>
             <a
               href="#platform"
-              className="rounded-full border border-white/25 px-8 py-5 text-[17px] font-semibold text-fg transition-colors hover:border-accent hover:text-accent"
+              className="rounded-full border border-white/25 px-8 py-5 text-[15px] font-semibold text-fg transition-colors hover:border-accent hover:text-accent"
             >
               플랫폼 살펴보기
             </a>
