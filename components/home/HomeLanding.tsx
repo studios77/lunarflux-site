@@ -325,17 +325,18 @@ export default function HomeLanding() {
     <>
       {/* HERO */}
       <section className="relative min-h-[760px] overflow-hidden lg:min-h-[820px]">
-        {/* 배경 사진: AI 보안 관제센터(soc.png 를 1920/960 으로 변환, 생성 도구 표시 잘라냄).
-            AI 생성 이미지라 화면 속 글자가 깨져 있어 어둡게 톤을 입히고 왼쪽을 덮습니다.
+        {/* 배경 사진: AI 데이터센터 GPU 랙과 엔지니어(soc_2.png 를 1672/960 JPEG 로 변환).
+            사진 왼쪽 랙에 GPU 제조사 로고가 있는데, 제품명은 노출하지 않기로 했으므로
+            왼쪽 그라데이션이 그 부분을 덮도록 둡니다 — 그라데이션을 걷어내지 마세요.
             첫 화면 이미지라 lazy 를 쓰지 않고 우선 로딩합니다. */}
         <img
-          src="/soc-center-1920.jpg"
-          srcSet="/soc-center-960.jpg 960w, /soc-center-1920.jpg 1920w"
+          src="/hero-aidc-full.jpg"
+          srcSet="/hero-aidc-960.jpg 960w, /hero-aidc-full.jpg 1672w"
           sizes="100vw"
           alt=""
           fetchPriority="high"
           decoding="async"
-          className="lf-zoom absolute inset-0 h-full w-full object-cover object-[72%_50%] [filter:saturate(.75)_brightness(.78)]"
+          className="lf-zoom absolute inset-0 h-full w-full object-cover object-[65%_50%] [filter:saturate(.8)_brightness(.7)]"
         />
         <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,13,.6)_0%,rgba(5,7,13,.85)_60%,#05070d_100%)] md:bg-[linear-gradient(90deg,#05070d_0%,rgba(5,7,13,.92)_32%,rgba(5,7,13,.5)_62%,rgba(5,7,13,.25)_100%)]" />
         <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,13,.5)_0%,transparent_22%,transparent_75%,#05070d_100%)]" />
