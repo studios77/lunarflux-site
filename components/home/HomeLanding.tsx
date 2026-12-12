@@ -120,32 +120,178 @@ function HeroOrbit() {
   )
 }
 
-function RackVisual() {
-  const racks = [
-    ['#13243a', '#13243a', '#0f766e', '#13243a', '#0f766e', '#13243a', '#13243a'],
-    ['#0f766e', '#0f766e', '#34d399', '#0f766e', '#0f766e'],
-    ['#1e3a5f', '#0f766e', '#1e3a5f', '#0f766e'],
-  ]
+/*
+ * AIDC 3D 랙 장면. CSS 3D(perspective + preserve-3d)로 랙 3대를 상자로 세우고,
+ * 장면 전체가 천천히 좌우로 돕니다. 왼쪽은 일반 랙(3~4kW), 가운데·오른쪽은
+ * 고전력 GPU 랙 — 본문 "일반 랙(3~4kW)으로는 감당할 수 없는…" 과 같은 대비입니다.
+ * 표기 수치는 aidc specs(랙당 20~40kW)의 범위 안에서만 씁니다.
+ */
+const RACK_W = 124
+const RACK_H = 320
+const RACK_D = 76
+
+type RackKind = 'std' | 'gpu' | 'gpu-hot'
+const RACKS: { x: number; kind: RackKind; label: string }[] = [
+  { x: -172, kind: 'std', label: '일반 랙 · 4kW' },
+  { x: 0, kind: 'gpu-hot', label: 'GPU · 40kW' },
+  { x: 172, kind: 'gpu', label: 'GPU · 20kW' },
+]
+
+function RackFront({ kind }: { kind: RackKind }) {
+  const hot = kind === 'gpu-hot'
+  if (kind === 'std') {
+    return (
+      <>
+        {Array.from({ length: 14 }, (_, i) => (
+          <div key={i} className="flex h-[14px] shrink-0 items-center gap-1 rounded-[2px] bg-[#101c2e] px-1.5">
+            <span
+              className="lf-led h-1 w-1 rounded-full bg-accent-2/70"
+              style={{ animationDelay: `${(i * 0.37) % 1.6}s` }}
+            />
+            <span className="h-px flex-1 bg-white/8" />
+          </div>
+        ))}
+      </>
+    )
+  }
   return (
-    <div className="relative flex h-[460px] min-w-0 flex-[1_1_480px] items-end gap-4 overflow-hidden rounded-3xl border border-line bg-elev p-8 transition-[transform,border-color] duration-300 hover:-translate-y-1.5 hover:border-accent">
-      <div
-        aria-hidden="true"
-        className="lf-scan absolute inset-x-0 top-0 h-[60px] bg-[linear-gradient(180deg,transparent,rgba(52,211,153,.25),transparent)]"
-      />
-      <p className="absolute left-8 top-6 m-0 font-mono text-[12px] tracking-[0.12em] text-accent">
-        RACK POWER · 40kW · ONLINE
-      </p>
-      {racks.map((units, i) => (
+    <>
+      {Array.from({ length: 5 }, (_, i) => (
         <div
           key={i}
-          aria-hidden="true"
-          className={`flex h-[92%] flex-1 flex-col gap-1.5 rounded-lg border p-2.5 ${i === 1 ? 'border-accent/50' : 'border-white/15'}`}
+          className={`flex h-[50px] shrink-0 flex-col justify-between rounded-[3px] border p-1.5 ${
+            hot ? 'border-accent/40 bg-[#0d2a2a]' : 'border-accent-2/25 bg-[#0e2236]'
+          }`}
         >
-          {units.map((c, j) => (
-            <div key={j} className="rounded-[3px]" style={{ background: c, height: i === 0 ? 22 : 40 }} />
-          ))}
+          <div className="flex items-center gap-1">
+            <span
+              className={`lf-led h-1.5 w-1.5 rounded-full ${hot ? 'bg-accent shadow-[0_0_6px_#34d399]' : 'bg-accent-2'}`}
+              style={{ animationDelay: `${(i * 0.53) % 1.6}s` }}
+            />
+            <span className="lf-led h-1.5 w-1.5 rounded-full bg-accent/60" style={{ animationDelay: `${(i * 0.29 + 0.4) % 1.6}s` }} />
+            <span className="ml-auto flex gap-[2px]">
+              {Array.from({ length: 6 }, (_, k) => (
+                <span key={k} className="h-3 w-[2px] bg-white/10" />
+              ))}
+            </span>
+          </div>
+          <div className="h-1 overflow-hidden rounded-full bg-white/6">
+            <div
+              className={`lf-meter h-full rounded-full ${hot ? 'bg-accent' : 'bg-accent-2/80'}`}
+              style={{ animationDelay: `${i * 0.45}s` }}
+            />
+          </div>
         </div>
       ))}
+    </>
+  )
+}
+
+function Rack({ x, kind, label }: { x: number; kind: RackKind; label: string }) {
+  const hot = kind === 'gpu-hot'
+  const edge = hot ? 'border-accent/60' : kind === 'gpu' ? 'border-accent-2/35' : 'border-white/15'
+  return (
+    <div
+      className="absolute left-1/2 top-1/2 [transform-style:preserve-3d]"
+      style={{
+        width: RACK_W,
+        height: RACK_H,
+        marginLeft: -RACK_W / 2,
+        marginTop: -RACK_H / 2,
+        transform: `translateX(${x}px)`,
+      }}
+    >
+      {/* 앞면 */}
+      <div
+        className={`absolute inset-0 flex flex-col gap-[5px] overflow-hidden rounded-[6px] border bg-[#0a1322] p-2 ${edge} ${
+          hot ? 'shadow-[0_0_40px_rgba(52,211,153,.35)]' : ''
+        }`}
+        style={{ transform: `translateZ(${RACK_D / 2}px)` }}
+      >
+        <RackFront kind={kind} />
+        <div
+          className={`lf-beam pointer-events-none absolute inset-x-0 top-0 h-8 ${
+            hot
+              ? 'bg-[linear-gradient(180deg,transparent,rgba(52,211,153,.45),transparent)]'
+              : 'bg-[linear-gradient(180deg,transparent,rgba(34,211,238,.22),transparent)]'
+          }`}
+          style={{ animationDelay: `${(x + 172) / 172}s` }}
+        />
+      </div>
+      {/* 옆면 */}
+      <div
+        className="absolute top-0 rounded-[4px] border border-white/10 bg-[linear-gradient(90deg,#0c1628,#060b15)]"
+        style={{ width: RACK_D, height: RACK_H, left: (RACK_W - RACK_D) / 2, transform: `rotateY(90deg) translateZ(${RACK_W / 2}px)` }}
+      />
+      <div
+        className="absolute top-0 rounded-[4px] border border-white/10 bg-[#070d18]"
+        style={{ width: RACK_D, height: RACK_H, left: (RACK_W - RACK_D) / 2, transform: `rotateY(-90deg) translateZ(${RACK_W / 2}px)` }}
+      />
+      {/* 윗면 */}
+      <div
+        className={`absolute left-0 rounded-[4px] border ${hot ? 'border-accent/50 bg-[#123a35]' : 'border-white/12 bg-[#13203a]'}`}
+        style={{ width: RACK_W, height: RACK_D, top: (RACK_H - RACK_D) / 2, transform: `rotateX(90deg) translateZ(${RACK_H / 2}px)` }}
+      />
+      {/* 이름표 */}
+      <p
+        className={`absolute inset-x-0 m-0 text-center font-mono text-[11px] tracking-[0.08em] ${hot ? 'text-accent' : 'text-fg-subtle'}`}
+        style={{ top: -26, transform: `translateZ(${RACK_D / 2}px)` }}
+      >
+        {label}
+      </p>
+      {/* 바닥에서 올라오는 냉기 */}
+      {kind !== 'std' &&
+        [0.18, 0.5, 0.82].map((p, i) => (
+          <span
+            key={p}
+            className="lf-air absolute h-16 w-[2px] rounded-full bg-[linear-gradient(0deg,transparent,rgba(34,211,238,.8))]"
+            style={{
+              left: `${p * 100}%`,
+              bottom: 0,
+              transform: `translateZ(${RACK_D / 2 + 26}px)`,
+              animationDelay: `${i * 1.1 + (x > 0 ? 0.5 : 0)}s`,
+            }}
+          />
+        ))}
+    </div>
+  )
+}
+
+function RackVisual() {
+  return (
+    <div
+      aria-hidden="true"
+      className="relative h-[460px] min-w-0 flex-[1_1_480px] overflow-hidden rounded-3xl border border-line bg-[radial-gradient(ellipse_70%_55%_at_50%_70%,rgba(52,211,153,.14),transparent_70%),#0a101c] transition-[border-color] duration-300 hover:border-accent"
+    >
+      <p className="absolute left-7 top-6 z-10 m-0 font-mono text-[12px] tracking-[0.12em] text-accent">
+        RACK POWER · 40kW · ONLINE
+      </p>
+      <p className="absolute bottom-6 right-7 z-10 m-0 flex items-center gap-3 font-mono text-[11px] tracking-[0.1em] text-fg-subtle">
+        <span className="flex items-center gap-1.5">
+          <span className="lf-led h-1.5 w-1.5 rounded-full bg-accent" /> A/B PDU
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="lf-led h-1.5 w-1.5 rounded-full bg-accent-2" style={{ animationDelay: '.8s' }} /> UPS
+        </span>
+        <span>24/7</span>
+      </p>
+
+      {/* 3D 장면. 좁은 화면에서는 통째로 줄입니다. */}
+      {/* 랙 뒤에서 숨쉬듯 밝아지는 조명. 3D 장면 밖에 두어야 원근이 깨지지 않습니다. */}
+      <div className="lf-glow pointer-events-none absolute left-1/2 top-[58%] h-[260px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/15 blur-3xl" />
+      {/* perspective 는 회전하는 요소의 바로 부모에 있어야 합니다. */}
+      <div className="absolute inset-0 origin-center scale-[.64] [perspective:1100px] sm:scale-[.9] xl:scale-100">
+        <div className="lf-sway absolute inset-0 [transform-style:preserve-3d]" style={{ top: 30 }}>
+          {/* 바닥 격자 */}
+          <div
+            className="absolute left-1/2 top-1/2 h-[420px] w-[720px] -translate-x-1/2 -translate-y-1/2 bg-[linear-gradient(rgba(52,211,153,.14)_1px,transparent_1px),linear-gradient(90deg,rgba(52,211,153,.14)_1px,transparent_1px)] bg-[size:36px_36px] [mask-image:radial-gradient(ellipse_at_center,#000_35%,transparent_70%)]"
+            style={{ transform: `translateY(${RACK_H / 2}px) rotateX(90deg)` }}
+          />
+          {RACKS.map((r) => (
+            <Rack key={r.label} {...r} />
+          ))}
+        </div>
+      </div>
     </div>
   )
 }
