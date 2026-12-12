@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 
-const SERVICES = ['IDC', 'AI', '보안', '스트리밍', '기타']
+const SERVICES = ['AI 코로케이션', 'AI 보안', '네트워크·클라우드 보안', '서버 운영', '기타']
 
 /** 입력 요소 공통 스타일. outline을 지우는 대신 focus 링을 남겨 키보드 접근성을 유지합니다. */
 const FIELD =
@@ -15,7 +15,7 @@ export default function ContactForm() {
     name: '',
     email: '',
     company: '',
-    service: 'IDC',
+    service: 'AI 코로케이션',
     message: '',
   })
 
@@ -65,7 +65,7 @@ export default function ContactForm() {
 
       if (res.ok) {
         setSubmitStatus('success')
-        setFormData({ name: '', email: '', company: '', service: 'IDC', message: '' })
+        setFormData({ name: '', email: '', company: '', service: 'AI 코로케이션', message: '' })
         generateCaptcha()
         return
       }

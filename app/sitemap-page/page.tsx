@@ -4,7 +4,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import ServiceIcon from '@/components/ServiceIcon'
 import Maintenance from '@/components/Maintenance'
-import { servicesData } from '@/lib/servicesData'
+import { listedServices } from '@/lib/servicesData'
 import { MAINTENANCE, SITE_NAME } from '@/lib/site'
 import { pageMetadata } from '@/lib/seo'
 
@@ -18,18 +18,23 @@ import { pageMetadata } from '@/lib/seo'
  * 경로가 /sitemap 이 아니라 /sitemap-page 인 이유: app/sitemap.ts 가
  * /sitemap.xml 을 만들고 있어 이름이 겹치지 않게 피했습니다.
  *
- * 목록은 servicesData 에서 가져오므로 서비스를 추가하면 자동으로 실립니다.
+ * 목록은 listedServices(판매 중인 서비스)에서 가져오므로 서비스를 추가하면 자동으로 실립니다.
  */
 export const metadata: Metadata = pageMetadata({
   path: '/sitemap-page/',
   title: `사이트맵 | ${SITE_NAME}`,
   description:
-    'LunarFlux AI 전체 페이지 목록. 네트워크·클라우드·AI 데이터 보안과 보안 운영, IDC 인프라, 스트리밍 서비스를 한눈에 확인하세요.',
+    'LunarFlux AI 전체 페이지 목록. AIDC 코로케이션과 네트워크·클라우드·AI 데이터 보안, 보안 운영, 서버 운영 서비스를 한눈에 확인하세요.',
   keywords: ['사이트맵', 'LunarFlux AI 서비스', '전체 서비스 목록'],
 })
 
-/** 노출 순서 = 배열 순서. 보안을 앞에, 스트리밍을 뒤에 둡니다. */
+/** 노출 순서 = 배열 순서. AI 코로케이션 → 보안 → 서버 운영. */
 const GROUPS: { label: string; prefix: string; desc: string }[] = [
+  {
+    label: 'AI 코로케이션',
+    prefix: 'AIDC',
+    desc: '고객 GPU 서버를 랙당 최대 40kW 고전력 AI 데이터센터에 입주시키는 상면 임대.',
+  },
   {
     label: '네트워크 보안',
     prefix: '보안 / 네트워크',
@@ -51,19 +56,14 @@ const GROUPS: { label: string; prefix: string; desc: string }[] = [
     desc: '탐지 이후를 맡습니다. 24시간 자율 관제와 플레이북 기반 자동 대응.',
   },
   {
-    label: 'IDC 인프라',
-    prefix: 'IDC',
-    desc: '서버 임대·코로케이션부터 GPU 호스팅, 이중화, 위탁운영, 장애 복구까지.',
-  },
-  {
-    label: '스트리밍',
-    prefix: '스트리밍',
-    desc: '초저지연 라이브 송출과 VOD 아카이빙·멀티 플랫폼 동시 리스트림.',
+    label: '서버 운영',
+    prefix: '서버 운영',
+    desc: '서버 임대부터 위탁운영, 서버·DB 이중화, 장애 복구 및 이전까지.',
   },
 ]
 
 const GENERAL = [
-  { href: '/', label: '홈', desc: 'AI 보안 전문 기업 LunarFlux AI' },
+  { href: '/', label: '홈', desc: 'AI 코로케이션 · AI 보안 전문 기업 LunarFlux AI' },
   { href: '/contact/', label: '무료 상담 · 문의', desc: '도입 상담, 견적, 긴급 장애 대응 접수' },
 ]
 
@@ -85,8 +85,8 @@ export default function SitemapPage() {
             사이트맵
           </h1>
           <p className="mb-14 max-w-xl break-keep text-lead text-fg-muted">
-            전체 페이지를 한눈에 볼 수 있습니다. 보안 {servicesData.filter(s => s.cat.startsWith('보안')).length}종을
-            포함해 모두 {servicesData.length}개 서비스를 운영합니다.
+            전체 페이지를 한눈에 볼 수 있습니다. AI 코로케이션과 보안 {listedServices.filter(s => s.cat.startsWith('보안')).length}종을
+            포함해 모두 {listedServices.length}개 서비스를 운영합니다.
           </p>
 
           <div className="mb-12">
@@ -109,7 +109,7 @@ export default function SitemapPage() {
           </div>
 
           {GROUPS.map(group => {
-            const items = servicesData.filter(s => s.cat.startsWith(group.prefix))
+            const items = listedServices.filter(s => s.cat.startsWith(group.prefix))
             if (items.length === 0) return null
 
             return (

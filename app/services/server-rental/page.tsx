@@ -7,9 +7,9 @@ const s = findServiceBySlug('server-rental')!
 
 export const metadata: Metadata = serviceMetadata({
   slug: 'server-rental',
-  title: '고성능 전용서버 임대 및 IDC 코로케이션 | LunarFlux AI',
-  description: '고성능 베어메탈 서버 임대 및 고객 장비 코로케이션 서비스. 최적화된 전력, 냉각, 네트워크 환경을 제공합니다.',
-  keywords: ['서버 임대', '코로케이션', '전용서버', 'IDC', '베어메탈'],
+  title: '고성능 전용서버 · 가상서버 임대 | LunarFlux AI',
+  description: '베어메탈 전용서버와 KVM 가상서버(VPS)를 필요한 사양으로 임대합니다. 전력·냉각·네트워크 포함, IPMI 원격관리를 지원합니다.',
+  keywords: ['서버 임대', '전용서버', '가상서버', 'VPS', '베어메탈'],
 })
 
 export default function Page() {

@@ -38,17 +38,17 @@ export const servicesData: ServiceData[] = [
   {
     slug: 'server-rental',
     icon: '🏢',
-    cat: 'IDC / 서버',
-    name: '서버 임대 · 코로케이션',
-    seoH1: '고성능 전용서버 임대 및 IDC 코로케이션',
-    seoH2: '베어메탈 전용서버 및 고객 장비 코로케이션 완벽 지원',
-    summary: '전용서버·VPS·고객 장비 입주. 전력·냉각·네트워크 포함.',
-    desc: '가상화 기반 VM 즉시 할당부터 고객 장비 입주(코로케이션)까지, 유연한 형태로 서버 인프라를 구성할 수 있습니다. 전력·냉각·네트워크 회선이 포함되며, IPMI를 통한 원격 콘솔 접근이 가능합니다.',
-    tags: ['KVM', 'IPMI', 'Bare Metal', 'VPS', '코로케이션'],
+    cat: '서버 운영 / 서버',
+    // 2026-12-13: 코로케이션은 AIDC 코로케이션(aidc)으로 옮기고, 여기는 서버 임대만 남겼습니다.
+    name: '서버 임대',
+    seoH1: '고성능 전용서버 · 가상서버 임대',
+    seoH2: '베어메탈 전용서버와 KVM 가상서버를 필요한 사양으로',
+    summary: '베어메탈 전용서버·가상서버(VPS) 임대. 전력·냉각·네트워크 포함.',
+    desc: '가상화 기반 VM 즉시 할당부터 베어메탈 전용서버까지, 필요한 사양으로 서버를 임대할 수 있습니다. 전력·냉각·네트워크 회선이 포함되며, IPMI를 통한 원격 콘솔 접근이 가능합니다.',
+    tags: ['KVM', 'IPMI', 'Bare Metal', 'VPS'],
     highlights: [
       { title: '즉시 할당 VM', desc: 'KVM 기반 가상서버 최소 1시간 이내 할당. 사양 유연 조정 가능.' },
       { title: '베어메탈 전용서버', desc: '고성능 단독 서버 임대. 타 고객 자원 공유 없는 완전 독립 환경.' },
-      { title: '코로케이션', desc: '고객 보유 장비를 IDC에 입주. 전력·냉각·네트워크 제공.' },
       { title: 'IPMI 원격관리', desc: '장애 시 원격 콘솔 및 전원 제어. 현장 방문 없이 복구 가능.' },
     ],
     specs: [
@@ -67,72 +67,50 @@ export const servicesData: ServiceData[] = [
       '데이터 분석 / GPU 연산 서버',
     ],
     cta: '서버 임대 상담 신청',
-    coloPricing: [
-      { name: '1U Basic', size: '1U', network: '1Gbps 전용회선', price: '150,000원', note: '월 기준 / 부가세 별도' },
-      { name: '2U Standard', size: '2U', network: '1Gbps 전용회선', price: '220,000원', note: '월 기준 / 부가세 별도', popular: true },
-      { name: '4U Pro', size: '4U', network: '1Gbps 전용회선', price: '350,000원', note: '월 기준 / 부가세 별도' },
-      { name: '하프랙', size: '20U', network: '1Gbps 전용회선', price: '800,000원', note: '월 기준 / 부가세 별도' },
-      { name: '풀랙', size: '42U', network: '1Gbps 전용회선', price: '1,500,000원', note: '월 기준 / 부가세 별도' },
-    ],
   },
   {
+    // 2026-12-13: RTX 5090 GPU 전용 호스팅(월 임대)을 내리고 AIDC 코로케이션(고객 장비
+    // 입주 · 고전력 상면 임대)으로 바꿨습니다. 이미 색인된 주소를 지키려고 슬러그
+    // aidc 는 그대로 둡니다. 사양 문구는 dmnsolution 의 AI 코로케이션과 같은 사실만 씁니다.
     slug: 'aidc',
     icon: '⚡',
-    cat: 'IDC / AIDC',
-    name: 'AIDC GPU 전용 호스팅',
-    seoH1: '최신 GPU 호스팅 및 AI 전용 AIDC',
-    seoH2: '고전력 코로케이션과 딥러닝 인프라 맞춤 설계',
-    summary: '고성능 GPU 서버 호스팅 및 초고전력 코로케이션. AI 학습·추론 최적화.',
-    desc: '일반 IDC에서는 감당하기 어려운 초고전력(Rack당 최대 40kW)과 극심한 발열을 완벽히 제어하는 AI 전용 데이터센터(AIDC) 서비스입니다. 최신 GPU 탑재 베어메탈 호스팅과 고집적 장비 코로케이션을 제공합니다.',
-    tags: ['RTX 5090', 'NVIDIA', '고전력 랙', '딥러닝', 'LLM'],
+    cat: 'AIDC / 코로케이션',
+    name: 'AIDC 코로케이션',
+    seoH1: 'AIDC 코로케이션 — GPU 서버 상면 임대 및 고전력 AI 데이터센터',
+    seoH2: '랙당 최대 40kW 초고전력과 GPU 전용 공조로 고객 GPU 서버를 운영합니다',
+    summary: '고객 GPU 서버 입주 · 고전력 상면 임대. 랙당 최대 40kW · GPU 전용 냉각 · 고대역폭 회선.',
+    desc: '고객이 보유한 GPU 서버를 AI 전용 데이터센터(AIDC)에 입주시키는 코로케이션(상면 임대) 서비스입니다. 일반 IDC 랙(3~4kW)으로는 감당하기 어려운 랙당 최대 40kW의 초고전력과 GPU 발열을 전용 공조로 제어하고, 이중화 전력·고대역폭 네트워크·24시간 관제를 함께 제공합니다.',
+    tags: ['AIDC 코로케이션', '상면 임대', 'GPU 서버', '고전력 랙', '40kW'],
     highlights: [
-      { title: '최신 GPU 베어메탈', desc: 'RTX 5090 등 최신 고성능 GPU가 탑재된 단독 서버를 월 임대 방식으로 즉시 사용 가능합니다.' },
-      { title: '초고전력 밀도 지원', desc: '일반 랙(3~4kW)의 한계를 넘는 고전력(20~40kW) 환경을 안정적으로 제공하여 GPU 풀뱅크 구성이 가능합니다.' },
-      { title: 'AI 맞춤형 냉각/네트워크', desc: 'GPU 병렬 연산(Training)의 병목을 없애기 위해 고대역폭 네트워크(10G/40G)와 최적화된 공조 시스템을 운영합니다.' },
-      { title: '유연한 하드웨어 확장', desc: 'RAM 최대 8TB, 다수의 NVMe/SAS 디스크 추가 등 AI 워크로드 스케일에 맞춰 서버 스펙을 자유롭게 커스텀할 수 있습니다.' },
+      { title: '고전력 상면 임대', desc: 'GPU 서버 규모와 전력 용량에 맞춰 랙 단위로 상면을 임대합니다. 장비 반입·랙 실장·케이블링을 함께 지원합니다.' },
+      { title: '초고전력 랙', desc: '일반 랙(3~4kW)의 한계를 넘는 랙당 20~40kW 전력을 제공해 GPU 서버를 한 랙에 고밀도로 구성할 수 있습니다.' },
+      { title: 'GPU 전용 냉각', desc: '냉·온 통로 컨테인먼트 분리와 고효율 항온항습으로 고발열 GPU 장비를 상시 안정적으로 운전합니다.' },
+      { title: '이중화 전력', desc: 'A/B 이중화 PDU와 UPS 상시 대기로 학습 도중 전원 문제로 작업이 끊기지 않게 합니다.' },
+      { title: '고대역폭 네트워크', desc: '기본 1Gbps에서 10G/40G 업링크까지 확장해 데이터셋 전송과 분산 학습의 병목을 줄입니다.' },
+      { title: '24시간 관제 · 물리 보안', desc: '전력·온도·네트워크 상태를 24시간 관제하고, 출입 통제와 CCTV 24시간 녹화로 고가의 GPU 장비를 안전하게 보관합니다.' },
     ],
     specs: [
-      'GPU 라인업: NVIDIA RTX 5090 등 최신 모델',
-      '지원 섀시: 4U 랙마운트 (1200W Hot-Swap 듀얼/트리플 파워)',
-      '네트워크: 기본 1Gbps Dedicated (최대 10G/40G 확장 가능)',
-      '냉각/공조: 컨테인먼트 존 분리 및 고효율 항온항습',
-      '전력: GPU 특화 고용량 이중화 PDU',
-      '관리: 24/7 관제 및 IPMI 기반 대역외 관리(OOB)',
+      '상면: 랙 단위 임대 (전력 용량 · 장비 수량별 맞춤 견적)',
+      '랙 전력: 랙당 20~40kW',
+      '입주 장비: 고객 보유 GPU 서버 등 랙마운트 장비',
+      '전력: A/B 이중화 PDU · UPS 상시 대기',
+      '냉각/공조: 냉·온 통로 컨테인먼트 분리 및 고효율 항온항습',
+      '네트워크: 기본 1Gbps (10G/40G 확장 가능)',
+      '관리·보안: 24/7 관제 · 출입 통제 · CCTV 24시간 녹화',
     ],
     useCases: [
-      '대규모 언어 모델(LLM) 자체 학습 및 파인튜닝',
-      'AI 이미지/비디오 생성 (Stable Diffusion 등) 모델 추론',
-      '대학 및 연구소의 딥러닝/머신러닝 병렬 연산',
-      '클라우드 GPU 비용 절감을 위한 자체 인프라 구축',
-      '실시간 AI 비전 분석 시스템 (자율주행, 스마트팩토리)',
+      'LLM 학습·파인튜닝용 자체 GPU 서버 입주',
+      '사무실 전력·발열 한계로 운영이 어려운 GPU 서버 이전',
+      '클라우드 GPU 비용 절감을 위한 자체 장비 운영',
+      '대학·연구소의 딥러닝/머신러닝 연산 서버',
+      '생성형 AI·비전 분석 등 실시간 추론 서비스 운영',
     ],
-    cta: 'GPU 호스팅 / AIDC 상담 신청',
-    coloPricing: [
-      { 
-        name: 'RTX 5090 베어메탈', 
-        size: '단독 서버 (4U)', 
-        network: '1Gbps Dedicated (Max 30Mbps)', 
-        price: '770,000원', 
-        note: '월 기준 / 부가세 별도',
-        popular: true 
-      },
-    ],
-    comparison: {
-      label: 'GPU 서버 스펙 상세',
-      items: [
-        { label: 'GPU', ours: 'NVIDIA RTX 5090 32GB x 1EA' },
-        { label: 'CPU', ours: 'Intel Xeon Silver 4208 2.1GHz * 2EA (16코어/32스레드)' },
-        { label: 'RAM', ours: 'DDR4 128G (4*32G) REG-ECC (최대 8TB 확장 가능)' },
-        { label: 'DISK', ours: 'SSD 500GB (SATA, NVMe, SAS 최대 8개 장착 가능)' },
-        { label: 'NETWORK', ours: '1Gbps UTP * 4EA' },
-        { label: 'POWER', ours: '1200W Hot-Swap Power Supply v2 * 3EA' },
-      ],
-    },
+    cta: 'AIDC 코로케이션 상담 신청',
   },
   {
     slug: 'managed-service',
     icon: '⚙️',
-    cat: 'IDC / MSP',
+    cat: '서버 운영 / MSP',
     name: '위탁운영 매니지먼트',
     seoH1: '서버 위탁운영 및 매니지드 서비스 (MSP)',
     seoH2: '보안 패치, 모니터링, 장애 대응을 포함한 서버 통합 관리',
@@ -165,7 +143,7 @@ export const servicesData: ServiceData[] = [
   {
     slug: 'ha',
     icon: '🔄',
-    cat: 'IDC / HA',
+    cat: '서버 운영 / HA',
     name: '운영서버 이중화 (HA)',
     seoH1: '운영서버 이중화 (HA) 시스템 구축',
     seoH2: 'Active-Active 무중단 서비스 및 로드밸런싱 설계',
@@ -198,7 +176,7 @@ export const servicesData: ServiceData[] = [
   {
     slug: 'db-cluster',
     icon: '🗄️',
-    cat: 'IDC / DB',
+    cat: '서버 운영 / DB',
     name: 'DB 이중화 매니지먼트',
     seoH1: '데이터베이스(DB) 이중화 및 성능 튜닝',
     seoH2: 'Galera Cluster 기반 무중단 데이터베이스 인프라 매니지먼트',
@@ -231,7 +209,7 @@ export const servicesData: ServiceData[] = [
   {
     slug: 'system-recovery-migration',
     icon: '🛠️',
-    cat: 'IDC / 서버',
+    cat: '서버 운영 / 서버',
     name: '서버 장애 복구 및 이전',
     seoH1: '서버 긴급 장애 복구 및 클라우드 이전 (마이그레이션)',
     seoH2: '레거시 시스템 마이그레이션 및 서버 긴급 트러블슈팅',
@@ -703,7 +681,25 @@ export function findServiceBySlug(slug: string): ServiceData | undefined {
   return servicesData.find(s => s.slug === slug)
 }
 
-/** 'IDC / DB' → 'IDC' */
+/**
+ * 판매를 내린 서비스. 상세 페이지 파일은 남겨 두되 사이트 어디에서도 링크하지
+ * 않고 검색엔진에도 내보내지 않습니다 — 메뉴·홈·사이트맵(xml·페이지)·관련 서비스
+ * 에서 빠지고, 상세 페이지에는 noindex 가 붙습니다.
+ *
+ * 2026-12-13: 스트리밍(ultrastream, vod-multistream). AI 코로케이션 · AI 보안
+ * 전문 회사로 개편하며 내렸습니다. 다시 팔려면 여기서 빼고, Nav 메뉴 항목을
+ * 되살리고, 상세 페이지의 `robots` 를 지우세요.
+ */
+export const UNLISTED_SLUGS: readonly ServiceSlug[] = ['ultrastream', 'vod-multistream']
+
+export function isListedService(slug: string): boolean {
+  return !(UNLISTED_SLUGS as readonly string[]).includes(slug)
+}
+
+/** 사이트에 노출하는 서비스만. 목록을 그릴 때는 servicesData 대신 이것을 쓰세요. */
+export const listedServices: ServiceData[] = servicesData.filter(s => isListedService(s.slug))
+
+/** '서버 운영 / DB' → '서버 운영' */
 function categoryRoot(cat: string): string {
   return cat.split('/')[0].trim()
 }
@@ -717,7 +713,7 @@ function categoryRoot(cat: string): string {
  */
 export function getRelatedServices(slug: string, limit = 4): ServiceData[] {
   const base = findServiceBySlug(slug)
-  const others = servicesData.filter(s => s.slug !== slug)
+  const others = listedServices.filter(s => s.slug !== slug)
   if (!base) return others.slice(0, limit)
 
   const baseTags = new Set(base.tags)

@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import ServiceIcon from '@/components/ServiceIcon'
-import { servicesData } from '@/lib/servicesData'
+import { listedServices } from '@/lib/servicesData'
 
 /**
  * 홈 서비스 개요.
@@ -72,8 +72,7 @@ const PILLARS: Pillar[] = [
   },
 ]
 
-const infraCount = servicesData.filter(s => s.cat.startsWith('IDC')).length
-const streamCount = servicesData.filter(s => s.cat.startsWith('스트리밍')).length
+const serverOpsCount = listedServices.filter(s => s.cat.startsWith('서버 운영')).length
 
 export default function Services() {
   return (
@@ -95,7 +94,7 @@ export default function Services() {
 
         <div className="reveal mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2">
           {PILLARS.map(pillar => {
-            const items = servicesData.filter(s => s.cat.startsWith(pillar.prefix))
+            const items = listedServices.filter(s => s.cat.startsWith(pillar.prefix))
             if (items.length === 0) return null
 
             return (
@@ -156,18 +155,36 @@ export default function Services() {
           })}
         </div>
 
-        {/* 인프라·스트리밍은 보안 아래로 접습니다. 여전히 하는 일이지만
-            메인의 초점은 보안입니다. */}
-        <div className="reveal mt-6 flex flex-col gap-4 rounded-2xl border border-line bg-elev px-8 py-7 sm:flex-row sm:items-center">
+        {/* 보안과 함께 회사의 두 축인 AI 코로케이션. 수치는 servicesData 의 aidc
+            specs·highlights 와 같은 값입니다. */}
+        <div className="reveal mt-6 flex flex-col gap-4 rounded-2xl border border-accent/40 bg-elev px-8 py-7 sm:flex-row sm:items-center">
+          <div className="min-w-0">
+            <p className="break-keep text-[1.125rem] font-bold tracking-[-0.02em] text-fg">
+              AIDC 코로케이션
+            </p>
+            <p className="mt-1.5 break-keep text-body text-fg-muted">
+              보유한 GPU 서버를 AI 전용 데이터센터에 입주시킵니다. 랙당 최대 40kW 고전력 상면,
+              GPU 전용 냉각, 이중화 전력, 10G/40G 네트워크, 24시간 관제.
+            </p>
+          </div>
+          <Link
+            href="/services/aidc/"
+            className="shrink-0 font-mono text-meta tracking-[0.04em] text-accent transition-colors hover:text-accent-2 sm:ml-auto"
+          >
+            AIDC 코로케이션 →
+          </Link>
+        </div>
+
+        <div className="reveal mt-4 flex flex-col gap-4 rounded-2xl border border-line bg-elev px-8 py-6 sm:flex-row sm:items-center">
           <p className="break-keep text-body text-fg-muted">
-            <span className="font-semibold text-fg">IDC 인프라 {infraCount}종</span> · 스트리밍{' '}
-            {streamCount}종도 함께 운영합니다.
+            서버 임대 · 위탁운영 · 이중화 · 장애 복구 등{' '}
+            <span className="font-semibold text-fg">서버 운영 {serverOpsCount}종</span>도 함께 제공합니다.
           </p>
           <Link
             href="/contact"
             className="shrink-0 font-mono text-meta tracking-[0.04em] text-accent transition-colors hover:text-accent-2 sm:ml-auto"
           >
-            인프라 문의 →
+            서버 운영 문의 →
           </Link>
         </div>
       </div>

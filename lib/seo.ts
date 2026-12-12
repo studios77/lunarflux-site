@@ -10,19 +10,31 @@ import { MAINTENANCE, SITE_NAME, SITE_ORIGIN, serviceCanonicalUrl } from './site
  *  - "최고의" 같은 최상급 표현은 근거를 대기 어렵고 표시광고 측면에서도
  *    불리합니다. 무엇을 하는지로 대체했습니다.
  *
+ * 2026-12-13: AI 코로케이션 · AI 보안 전문 회사로 개편하며 AI 코로케이션을
+ * 앞에 두고, 스트리밍·일반 IDC 호스팅 문구를 뺐습니다.
+ *
  * 제목은 검색 결과에서 잘리지 않도록 40자 안쪽으로 유지합니다.
  */
-export const SEO_DEFAULT_TITLE = `${SITE_NAME} | 차세대 방화벽 · AI 보안 관제 · 클라우드 보안`
+export const SEO_DEFAULT_TITLE = `${SITE_NAME} | AI 코로케이션 · 차세대 방화벽 · AI 보안 관제`
 
 export const SEO_DEFAULT_DESCRIPTION =
-  '자체 개발한 차세대 방화벽 Lunarflux Guard를 중심으로 네트워크·클라우드·AI 데이터 보안과 24시간 자율 관제를 제공합니다. IDC 인프라 운영과 라이브 스트리밍까지 한 팀이 맡습니다.'
+  'AI 전문 코로케이션과 AI 보안 전문 기업. 랙당 최대 40kW AIDC 코로케이션, 자체 개발 차세대 방화벽 Lunarflux Guard, 네트워크·클라우드·AI 데이터 보안과 24시간 자율 관제를 제공합니다.'
 
 /**
- * 검색어. 실제 제공 서비스 순서대로 둡니다 — 보안 → 인프라 → 스트리밍.
- * 스트리밍은 여전히 제공하므로 빼지 않고 뒤로 내렸습니다.
+ * 검색어. 실제 제공 서비스 순서대로 둡니다 — AI 코로케이션 → 보안 → 서버 운영.
  */
 export const SEO_KEYWORDS: string[] = [
-  // 주력 제품
+  // AI 코로케이션
+  'AI 코로케이션',
+  'AIDC 코로케이션',
+  'GPU 코로케이션',
+  'GPU 서버 코로케이션',
+  '상면 임대',
+  '고전력 코로케이션',
+  'AIDC',
+  'AI 데이터센터',
+
+  // 자체 개발 보안 제품
   'Lunarflux Guard',
   'NGFW',
   '차세대 방화벽',
@@ -61,24 +73,13 @@ export const SEO_KEYWORDS: string[] = [
   'SOAR',
   '보안 관제',
 
-  // 인프라
-  'IDC',
+  // 서버 운영
   '서버 임대',
-  '코로케이션',
-  'GPU 호스팅',
-  'AIDC',
   '위탁운영',
   'HA',
   'DB 이중화',
   '장애 복구',
   '시스템 이전',
-
-  // 스트리밍
-  '스트리밍솔루션',
-  '라이브 스트리밍',
-  'UltraStreamingEngine',
-  'LL-HLS',
-  'VOD',
 
   // 브랜드
   'LunarFlux AI',

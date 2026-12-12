@@ -63,8 +63,17 @@ export default function Home() {
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: `${SITE_NAME} 서비스`,
-          // 서비스 목록 순서를 실제 주력에 맞춥니다 — 보안 4축 → 인프라 → 스트리밍.
+          // 서비스 목록 순서를 실제 주력에 맞춥니다 — AI 코로케이션 → 보안 4축 → 서버 운영.
           itemListElement: [
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: 'AIDC 코로케이션',
+                description:
+                  '고객 GPU 서버 입주 · 고전력 상면 임대. 랙당 최대 40kW, GPU 전용 냉각, 이중화 전력, 10G/40G 네트워크, 24시간 관제.',
+              },
+            },
             {
               '@type': 'Offer',
               itemOffered: {
@@ -103,18 +112,8 @@ export default function Home() {
               '@type': 'Offer',
               itemOffered: {
                 '@type': 'Service',
-                name: 'IDC 인프라',
-                description:
-                  'IDC 서버 임대·코로케이션, GPU 전용 호스팅(AIDC), 위탁운영, HA·DB 이중화, 장애 복구 및 이전.',
-              },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                name: '라이브 스트리밍',
-                description:
-                  'UltraStreamingEngine 기반 LL-HLS 초저지연 라이브 스트리밍, VOD·멀티 플랫폼 동시 송출.',
+                name: '서버 운영',
+                description: '서버 임대, 위탁운영, HA·DB 이중화, 장애 복구 및 이전.',
               },
             },
           ],

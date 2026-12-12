@@ -48,17 +48,12 @@ function MenuItemTitle({ item, size }: { item: ServiceMenuLink; size: 'sm' | 'md
 
 const serviceMenu: ServiceMenuCategory[] = [
   {
-    cat: 'IDC / AIDC',
+    cat: 'AI 코로케이션',
     tone: 'cyan',
     sections: [
       {
         items: [
-          { name: 'AIDC GPU 전용 호스팅', slug: 'aidc', desc: '초고전력 코로케이션 · RTX 5090', highlight: true },
-          { name: '서버 임대 · 코로케이션', slug: 'server-rental', desc: '1U~풀랙 코로케이션 월정액' },
-          { name: '위탁운영 매니지먼트', slug: 'managed-service', desc: '24시간 장애대응 · OS 패치' },
-          { name: '서버 이중화 (HA)', slug: 'ha', desc: '자동 페일오버 30초 · 99.99%' },
-          { name: 'DB 이중화 관리', slug: 'db-cluster', desc: 'Galera 클러스터 위탁운영' },
-          { name: '서버 장애 복구 및 이전', slug: 'system-recovery-migration', desc: '트러블슈팅 포함 · 원격·현장' },
+          { name: 'AIDC 코로케이션', slug: 'aidc', desc: 'GPU 서버 상면 임대 · 랙당 최대 40kW', highlight: true },
         ],
       },
     ],
@@ -110,13 +105,16 @@ const serviceMenu: ServiceMenuCategory[] = [
     ],
   },
   {
-    cat: '스트리밍',
-    tone: 'emerald',
+    cat: '서버 운영',
+    tone: 'cyan',
     sections: [
       {
         items: [
-          { name: 'UltraStreamingEngine', slug: 'ultrastream', desc: 'LL-HLS 1~2초', highlight: true },
-          { name: 'VOD + 멀티 리스트림', slug: 'vod-multistream', desc: '동시 송출' },
+          { name: '서버 임대', slug: 'server-rental', desc: '전용서버 · 가상서버(VPS)' },
+          { name: '위탁운영 매니지먼트', slug: 'managed-service', desc: '24시간 장애대응 · OS 패치' },
+          { name: '서버 이중화 (HA)', slug: 'ha', desc: '자동 페일오버 30초 · 99.99%' },
+          { name: 'DB 이중화 관리', slug: 'db-cluster', desc: 'Galera 클러스터 위탁운영' },
+          { name: '서버 장애 복구 및 이전', slug: 'system-recovery-migration', desc: '트러블슈팅 포함 · 원격·현장' },
         ],
       },
     ],
