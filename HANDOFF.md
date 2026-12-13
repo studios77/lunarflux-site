@@ -39,13 +39,24 @@
 > - **비공개**: 서버 모델명(Dell R720 등)·CPU·iDRAC·GPU 모델/제조사·가상화 제품명(Proxmox·KVM·VMware)·JA4+(MOU 전). 빌드 결과물에서 이 단어들이 안 나오는지 확인하세요
 > - FAQ 답변(연락 1영업일, 월 단위·약정 협의, 데이터 외부 이전 없음)은 일반 문구 — 실제 정책이 정해지면 `FAQ` 상수를 고치세요
 >
-> **다음에 할 일 (오전 이어서)**
+> **검색어 정리 · 재수집 (2026-12-13, 배포 완료 `e70eee8`)**
+>
+> - 홈 제목 `LunarFlux AI | AI 코로케이션 · GPU 가상서버 · AI 서버 보안` — **AI 코로케이션은 맨 앞에 유지**(사용자 결정). 홈 설명·히어로 부제(h1 안)·공유 이미지 alt 도 같은 순서
+> - 키워드 순서: AI 코로케이션 → GPU 가상서버(6) → AI 서버 보안(AI 서버 보안 · GPU 서버 보안 · 서버 보안 · 보안 코로케이션) → 기존 보안 → 서버 운영. `/services/ai-security/` 키워드에도 AI 서버 보안 3개 추가
+> - `/services/aidc/` 는 그대로. 설명 문구가 dmns 의 AI 코로케이션 페이지와 거의 같아 **중복 콘텐츠** 상태입니다. dmns 순위가 떨어지면 lunarflux 쪽 문구를 다르게 다시 쓰세요(dmns 쪽은 건드리지 않음)
+> - 쓰지 말 것: NVIDIA · H100 · DGX · DGX-Ready (하드웨어 비공개, 인증 없음)
+> - **IndexNow**: 키 파일 `public/ffbc81c5fca66ed5684c26fc56ce22bf.txt` (지우면 요청 거부). 2026-12-13 사이트맵 20개 URL 을 네이버(200)·Bing(202)에 제출. 다시 보낼 때는 `https://searchadvisor.naver.com/indexnow`, `https://www.bing.com/indexnow` 에 `{host:'lunarflux.ai', key, keyLocation, urlList}` JSON 을 POST
+> - 구글은 IndexNow 미지원 — 서치콘솔 URL 검사 → 색인 생성 요청을 사람이 직접
+>
+> **다음에 할 일**
 > 1. GPU 가상서버 신청서로 테스트 신청 → 관리자 알림 도착 확인 (`/api/contact` 웹훅·메일 설정 여부 미확인)
-> 2. 네이버·구글에 홈과 `/services/ai-hosting/` 재수집 요청
-> 3. 보류 중인 전환 장치: ② 고객사·인증 신뢰 띠 ③ 시작가 공개 ④ 업종별 사례 — 실제 자료가 있어야 진행
-> 4. 히어로 사진 오른쪽 'AIDC AI Data Center' 간판·옷 글자 처리 방법 결정(실사진 교체 권장), 'SOC · LIVE MONITORING' 배지 문구 검토
-> 5. 자동 구성(2단계: 주문 저장·승인·서버 자동 생성)·온라인 결제(3단계) — 인프라 API 정보 필요
-> 6. 쓰지 않는 예전 홈 컴포넌트(`Hero`, `Flagship`, `ClosingCta` 등) 정리
+> 2. 구글 서치콘솔에서 `/`, `/services/ai-hosting/`, `/services/ai-security/` 색인 생성 요청 (네이버·Bing 은 IndexNow 로 완료)
+> 3. 1~2주 뒤 'AI 코로케이션' 순위를 dmns.co.kr 과 함께 확인 — 두 사이트가 같은 검색어로 경쟁 중
+> 4. 보류 중인 전환 장치: ② 고객사·인증 신뢰 띠 ③ 시작가 공개 ④ 업종별 사례 — 실제 자료가 있어야 진행
+> 5. 히어로 사진 오른쪽 'AIDC AI Data Center' 간판·옷 글자 처리 방법 결정(실사진 교체 권장), 'SOC · LIVE MONITORING' 배지 문구 검토
+> 6. 자동 구성(2단계: 주문 저장·승인·서버 자동 생성)·온라인 결제(3단계) — 인프라 API 정보 필요
+> 7. 질문형 가이드 글(예: GPU 서버 코로케이션 비용, 랙당 40kW 데이터센터) 1~2개 — 긴 검색어 유입용
+> 8. 쓰지 않는 예전 홈 컴포넌트(`Hero`, `Flagship`, `ClosingCta` 등) 정리
 
 | | |
 |---|---|
