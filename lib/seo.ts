@@ -13,12 +13,15 @@ import { MAINTENANCE, SITE_NAME, SITE_ORIGIN, serviceCanonicalUrl } from './site
  * 2026-12-13: AI 코로케이션 · AI 보안 전문 회사로 개편하며 AI 코로케이션을
  * 앞에 두고, 스트리밍·일반 IDC 호스팅 문구를 뺐습니다.
  *
+ * 2026-12-13(2): AI 코로케이션은 유지하고 GPU 가상서버 · AI 서버 보안을 더했습니다.
+ * (AI 코로케이션은 자매 사이트 dmns.co.kr 도 1위인 검색어 — 두 사이트 순위를 함께 지켜보세요.)
+ *
  * 제목은 검색 결과에서 잘리지 않도록 40자 안쪽으로 유지합니다.
  */
-export const SEO_DEFAULT_TITLE = `${SITE_NAME} | AI 코로케이션 · 차세대 방화벽 · AI 보안 관제`
+export const SEO_DEFAULT_TITLE = `${SITE_NAME} | AI 코로케이션 · GPU 가상서버 · AI 서버 보안`
 
 export const SEO_DEFAULT_DESCRIPTION =
-  'AI 전문 코로케이션과 AI 보안 전문 기업. 랙당 최대 40kW AIDC 코로케이션, 자체 개발 차세대 방화벽 Lunarflux Guard, 네트워크·클라우드·AI 데이터 보안과 24시간 자율 관제를 제공합니다.'
+  'AI 코로케이션 · GPU 가상서버 · AI 서버 보안 전문 기업. 랙당 최대 40kW AI 코로케이션, 신청형 GPU 가상서버, 자체 개발 차세대 방화벽 Lunarflux Guard와 24시간 AI 보안 관제를 제공합니다.'
 
 /**
  * 검색어. 실제 제공 서비스 순서대로 둡니다 — AI 코로케이션 → 보안 → 서버 운영.
@@ -33,6 +36,20 @@ export const SEO_KEYWORDS: string[] = [
   '고전력 코로케이션',
   'AIDC',
   'AI 데이터센터',
+
+  // GPU 가상서버
+  'GPU 가상서버',
+  'GPU 서버 임대',
+  'GPU 클라우드',
+  'GPU 서버 호스팅',
+  'AI 서버',
+  'LLM 서버',
+
+  // AI 서버 보안
+  'AI 서버 보안',
+  'GPU 서버 보안',
+  '서버 보안',
+  '보안 코로케이션',
 
   // 자체 개발 보안 제품
   'Lunarflux Guard',
@@ -100,7 +117,7 @@ const OG_IMAGE = {
   url: '/opengraph-image.png',
   width: 1200,
   height: 630,
-  alt: `${SITE_NAME} — 차세대 방화벽 · AI 보안 관제`,
+  alt: `${SITE_NAME} — AI 코로케이션 · GPU 가상서버 · AI 서버 보안`,
 }
 
 /**

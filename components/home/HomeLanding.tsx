@@ -359,7 +359,7 @@ export default function HomeLanding() {
               the AI Era.
             </span>
             <span className="mt-6 block break-keep text-[clamp(1.0625rem,1.7vw,1.375rem)] font-bold tracking-[-0.02em] text-fg-muted">
-              AI 코로케이션 · AI 보안 전문 기업
+              AI 코로케이션 · GPU 가상서버 · AI 서버 보안
             </span>
           </h1>
           <p className="lf-rise mt-6 max-w-[600px] break-keep text-[clamp(1rem,1.4vw,1.125rem)] leading-[1.6] text-fg-muted [animation-delay:.2s]">
