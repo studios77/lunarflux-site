@@ -42,7 +42,7 @@
 > **검색어 정리 · 재수집 (2026-12-13, 배포 완료 `e70eee8`)**
 >
 > - **2026-12-19 주력 검색어를 `GPU 서버 코로케이션` 으로 변경**(사용자 결정). 홈 제목 `LunarFlux AI | GPU 서버 코로케이션 · GPU 가상서버 · AI 서버 보안`, `/services/aidc/` 제목·h1·메뉴·버튼·문의 분류까지 사이트 전체에서 `AI/AIDC 코로케이션` → `GPU 서버 코로케이션`(주소는 그대로). `AI 코로케이션` 은 dmns.co.kr 몫 — 다시 넣지 마세요
-> - 키워드 순서: AI 코로케이션 → GPU 가상서버(6) → AI 서버 보안(AI 서버 보안 · GPU 서버 보안 · 서버 보안 · 보안 코로케이션) → 기존 보안 → 서버 운영. `/services/ai-security/` 키워드에도 AI 서버 보안 3개 추가
+> - 키워드 순서: GPU 서버 코로케이션 → GPU 가상서버(6) → AI 서버 보안(AI 서버 보안 · GPU 서버 보안 · 서버 보안 · 보안 코로케이션) → 기존 보안 → 서버 운영. `/services/ai-security/` 키워드에도 AI 서버 보안 3개 추가
 > - `/services/aidc/` 는 그대로. 설명 문구가 dmns 의 AI 코로케이션 페이지와 거의 같아 **중복 콘텐츠** 상태입니다. dmns 순위가 떨어지면 lunarflux 쪽 문구를 다르게 다시 쓰세요(dmns 쪽은 건드리지 않음)
 > - 쓰지 말 것: NVIDIA · H100 · DGX · DGX-Ready (하드웨어 비공개, 인증 없음)
 > - **IndexNow**: 키 파일 `public/ffbc81c5fca66ed5684c26fc56ce22bf.txt` (지우면 요청 거부). 2026-12-13 사이트맵 20개 URL 을 네이버(200)·Bing(202)에 제출. 다시 보낼 때는 `https://searchadvisor.naver.com/indexnow`, `https://www.bing.com/indexnow` 에 `{host:'lunarflux.ai', key, keyLocation, urlList}` JSON 을 POST
@@ -56,7 +56,7 @@
 > 5. 히어로 사진 오른쪽 'AIDC AI Data Center' 간판·옷 글자 처리 방법 결정(실사진 교체 권장), 'SOC · LIVE MONITORING' 배지 문구 검토
 > 6. 자동 구성(2단계: 주문 저장·승인·서버 자동 생성)·온라인 결제(3단계) — 인프라 API 정보 필요
 > 7. 질문형 가이드 글(예: GPU 서버 코로케이션 비용, 랙당 40kW 데이터센터) 1~2개 — 긴 검색어 유입용
-> 8. 쓰지 않는 예전 홈 컴포넌트(`Hero`, `Flagship`, `ClosingCta` 등) 정리
+> 8. ~~쓰지 않는 예전 홈 컴포넌트 정리~~ — 2026-12-19 완료. `Hero`·`Flagship`·`ClosingCta`·`About`·`EdgeSection`·`Pricing`·`Services`·`ServerRack`·`ConsolePreview` 삭제(필요하면 git 이력에서 복구)
 
 | | |
 |---|---|
