@@ -486,6 +486,7 @@ UI 를 재현했습니다).
 | 배포 | Cloudflare Pages 프로젝트 `lunarflux` |
 | Account ID | `0b60a547abf5ee6413207b3c7ca2e7cc` |
 | 도메인 | lunarflux.ai, lunarflux.pages.dev |
+| www | `www.lunarflux.ai` — Pages 맞춤 도메인 등록 + CNAME `lunarflux.pages.dev`(프록시). 영역 Redirect Rule 로 **`https://lunarflux.ai` 로 301**(경로·쿼리 유지). 2026-12-19 설정. 이전에는 CNAME 만 있고 Pages 에 없어 522 가 났음. canonical 은 www 없는 주소 |
 | 대시보드 | https://dash.cloudflare.com/0b60a547abf5ee6413207b3c7ca2e7cc/pages/view/lunarflux |
 | 메일 | Zoho (도메인 인증 완료, SPF 설정됨) |
 | 문의 폼 발송 | Web3Forms (계정 `contact@lunarflux.ai`, 무료 플랜) |
