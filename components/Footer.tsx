@@ -27,9 +27,9 @@ export default function Footer() {
               LunarFlux<span className="text-accent">AI</span>
             </div>
             <div className="font-mono text-meta tracking-[0.08em] text-fg-muted">
-              GPU 서버 코로케이션 · AI 보안
+              <span className="whitespace-nowrap">GPU 서버 코로케이션</span>
               <br />
-              전문 기업
+              <span className="whitespace-nowrap">AI 보안 전문 기업</span>
             </div>
           </div>
 
