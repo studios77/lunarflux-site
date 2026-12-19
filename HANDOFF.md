@@ -55,7 +55,7 @@
 > 4. 보류 중인 전환 장치: ② 고객사·인증 신뢰 띠 ③ 시작가 공개 ④ 업종별 사례 — 실제 자료가 있어야 진행
 > 5. 히어로 사진 오른쪽 'AIDC AI Data Center' 간판·옷 글자 처리 방법 결정(실사진 교체 권장), 'SOC · LIVE MONITORING' 배지 문구 검토
 > 6. 자동 구성(2단계: 주문 저장·승인·서버 자동 생성)·온라인 결제(3단계) — 인프라 API 정보 필요
-> 7. 질문형 가이드 글(예: GPU 서버 코로케이션 비용, 랙당 40kW 데이터센터) 1~2개 — 긴 검색어 유입용
+> 7. ~~질문형 가이드 글 1~2개~~ — 2026-12-19 `/guide/` 신설, 글 2개(`gpu-server-colocation-cost`, `high-density-rack-40kw`). 내용은 `lib/guides.ts` 한 곳 — 글을 더하면 목록·sitemap.xml 에 자동으로 실립니다. 금액·하드웨어 모델명은 쓰지 않습니다(파일 상단 주석). 배포 후 IndexNow 로 세 URL 제출
 > 8. ~~쓰지 않는 예전 홈 컴포넌트 정리~~ — 2026-12-19 완료. `Hero`·`Flagship`·`ClosingCta`·`About`·`EdgeSection`·`Pricing`·`Services`·`ServerRack`·`ConsolePreview` 삭제(필요하면 git 이력에서 복구)
 
 | | |

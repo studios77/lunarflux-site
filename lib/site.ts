@@ -133,6 +133,8 @@ export type StaticPage = {
 /** 서비스 외 정적 페이지. 사이트맵과 canonical 이 같은 목록을 보게 둡니다. */
 export const STATIC_PAGES: StaticPage[] = [
   { path: '/contact/', priority: 0.9 },
+  // 가이드 글 목록. 글 자체는 app/sitemap.ts 가 lib/guides.ts 에서 따로 넣습니다.
+  { path: '/guide/', priority: 0.6, lastModified: '2026-12-19' },
   // 사용자용 사이트맵. 전환 페이지가 아니라 우선순위는 낮게 둡니다.
   { path: '/sitemap-page/', priority: 0.4 },
 ]

@@ -8,6 +8,7 @@ import {
   STATIC_PAGES,
 } from '@/lib/site'
 import { getServiceBySlug, isListedService, SERVICE_SLUGS } from '@/lib/servicesData'
+import { GUIDES } from '@/lib/guides'
 
 export const dynamic = 'force-static'
 export const revalidate = false
@@ -52,6 +53,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: page.lastModified ?? CONTENT_LAST_MODIFIED,
       changeFrequency: 'monthly' as const,
       priority: page.priority,
+    })),
+    // 가이드 글. 글마다 수정일을 따로 둡니다.
+    ...GUIDES.map((g) => ({
+      url: pageCanonicalUrl(`/guide/${g.slug}/`),
+      lastModified: g.updated,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
     })),
     // 판매를 내린 서비스(UNLISTED_SLUGS)는 검색엔진에 제출하지 않습니다.
     ...SERVICE_SLUGS.filter(isListedService).map((slug) => ({

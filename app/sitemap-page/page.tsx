@@ -65,6 +65,7 @@ const GROUPS: { label: string; prefix: string; desc: string }[] = [
 const GENERAL = [
   { href: '/', label: '홈', desc: 'GPU 서버 코로케이션 · AI 보안 전문 기업 LunarFlux AI' },
   { href: '/contact/', label: '무료 상담 · 문의', desc: '도입 상담, 견적, 긴급 장애 대응 접수' },
+  { href: '/guide/', label: 'GPU 서버 코로케이션 가이드', desc: '비용 · 전력 · 냉방 등 GPU 서버를 맡기기 전에 알아 둘 내용' },
 ]
 
 export default function SitemapPage() {
