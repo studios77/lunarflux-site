@@ -190,7 +190,7 @@ export default function ServiceDetailPage({
                       <th className={`${TH} text-left`}>기능</th>
                       <th className={`${TH} min-w-40 bg-accent/6 font-bold text-accent`}>
                         {s.slug === 'aidc'
-                          ? 'AIDC 코로케이션'
+                          ? 'GPU 서버 코로케이션'
                           : s.slug === 'ultrastream'
                             ? 'UltraStreamingEngine'
                             : s.name}

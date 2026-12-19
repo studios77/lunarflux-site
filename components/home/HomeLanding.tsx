@@ -42,7 +42,7 @@ const MARQUEE = [
 ]
 
 const STATS = [
-  { value: '40', unit: 'kW', label: '랙당 최대 전력 · AIDC 코로케이션' },
+  { value: '40', unit: 'kW', label: '랙당 최대 전력 · GPU 서버 코로케이션' },
   { value: '51,977', unit: '', label: 'IDS 시그니처 · Lunarflux Guard' },
   { value: '24/7', unit: '', label: 'AI 자율 보안 관제' },
   { value: '0', unit: '', label: '외부 전송 · 온프레미스 AI 분석' },
@@ -359,7 +359,7 @@ export default function HomeLanding() {
               the AI Era.
             </span>
             <span className="mt-6 block break-keep text-[clamp(1.0625rem,1.7vw,1.375rem)] font-bold tracking-[-0.02em] text-fg-muted">
-              AI 코로케이션 · GPU 가상서버 · AI 서버 보안
+              GPU 서버 코로케이션 · GPU 가상서버 · AI 서버 보안
             </span>
           </h1>
           <p className="lf-rise mt-6 max-w-[600px] break-keep text-[clamp(1rem,1.4vw,1.125rem)] leading-[1.6] text-fg-muted [animation-delay:.2s]">
@@ -371,7 +371,7 @@ export default function HomeLanding() {
               href="/services/aidc/"
               className="rounded-full bg-accent px-7 py-[18px] text-[15px] font-bold text-canvas transition-colors hover:bg-accent-2"
             >
-              AI 코로케이션 알아보기 →
+              GPU 서버 코로케이션 알아보기 →
             </Link>
             <a
               href="#platform"
@@ -422,7 +422,7 @@ export default function HomeLanding() {
       <section id="colo" className="container-page flex flex-wrap items-center gap-16 pb-32 pt-6">
         <div className="min-w-0 flex-[1_1_480px]">
           <p className={MONO}>01 — AI INFRASTRUCTURE</p>
-          <h2 className={SECTION_H2}>AIDC 코로케이션</h2>
+          <h2 className={SECTION_H2}>GPU 서버 코로케이션</h2>
           <p className="mt-6 break-keep text-[clamp(1rem,1.3vw,1.0625rem)] leading-[1.7] text-fg-muted">
             보유한 GPU 서버를 AI 전용 데이터센터에 입주시키세요. 일반 랙(3~4kW)으로는 감당할 수 없는 고밀도 GPU 장비를
             위한 고전력 상면과 전용 냉각을 제공합니다.
@@ -436,7 +436,7 @@ export default function HomeLanding() {
             ))}
           </ul>
           <Link href="/services/aidc/" className="mt-10 inline-block text-[15px] font-bold text-accent hover:text-accent-2">
-            AIDC 코로케이션 자세히 보기 →
+            GPU 서버 코로케이션 자세히 보기 →
           </Link>
         </div>
         <RackVisual />

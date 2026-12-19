@@ -24,14 +24,14 @@ export const metadata: Metadata = pageMetadata({
   path: '/sitemap-page/',
   title: `사이트맵 | ${SITE_NAME}`,
   description:
-    'LunarFlux AI 전체 페이지 목록. AIDC 코로케이션과 네트워크·클라우드·AI 데이터 보안, 보안 운영, 서버 운영 서비스를 한눈에 확인하세요.',
+    'LunarFlux AI 전체 페이지 목록. GPU 서버 코로케이션과 네트워크·클라우드·AI 데이터 보안, 보안 운영, 서버 운영 서비스를 한눈에 확인하세요.',
   keywords: ['사이트맵', 'LunarFlux AI 서비스', '전체 서비스 목록'],
 })
 
-/** 노출 순서 = 배열 순서. AI 코로케이션 → 보안 → 서버 운영. */
+/** 노출 순서 = 배열 순서. GPU 서버 코로케이션 → 보안 → 서버 운영. */
 const GROUPS: { label: string; prefix: string; desc: string }[] = [
   {
-    label: 'AI 코로케이션',
+    label: 'GPU 서버 코로케이션',
     prefix: 'AIDC',
     desc: '고객 GPU 서버를 랙당 최대 40kW 고전력 AI 데이터센터에 입주시키는 상면 임대.',
   },
@@ -63,7 +63,7 @@ const GROUPS: { label: string; prefix: string; desc: string }[] = [
 ]
 
 const GENERAL = [
-  { href: '/', label: '홈', desc: 'AI 코로케이션 · AI 보안 전문 기업 LunarFlux AI' },
+  { href: '/', label: '홈', desc: 'GPU 서버 코로케이션 · AI 보안 전문 기업 LunarFlux AI' },
   { href: '/contact/', label: '무료 상담 · 문의', desc: '도입 상담, 견적, 긴급 장애 대응 접수' },
 ]
 
@@ -85,7 +85,7 @@ export default function SitemapPage() {
             사이트맵
           </h1>
           <p className="mb-14 max-w-xl break-keep text-lead text-fg-muted">
-            전체 페이지를 한눈에 볼 수 있습니다. AI 코로케이션과 보안 {listedServices.filter(s => s.cat.startsWith('보안')).length}종을
+            전체 페이지를 한눈에 볼 수 있습니다. GPU 서버 코로케이션과 보안 {listedServices.filter(s => s.cat.startsWith('보안')).length}종을
             포함해 모두 {listedServices.length}개 서비스를 운영합니다.
           </p>
 

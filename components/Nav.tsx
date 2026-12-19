@@ -48,12 +48,12 @@ function MenuItemTitle({ item, size }: { item: ServiceMenuLink; size: 'sm' | 'md
 
 const serviceMenu: ServiceMenuCategory[] = [
   {
-    cat: 'AI 코로케이션',
+    cat: 'GPU 서버 코로케이션',
     tone: 'cyan',
     sections: [
       {
         items: [
-          { name: 'AIDC 코로케이션', slug: 'aidc', desc: 'GPU 서버 상면 임대 · 랙당 최대 40kW', highlight: true },
+          { name: 'GPU 서버 코로케이션', slug: 'aidc', desc: 'GPU 서버 상면 임대 · 랙당 최대 40kW', highlight: true },
           { name: 'GPU 가상서버', slug: 'ai-hosting', desc: '신청형 GPU 서버 · AI 환경 사전 구성', highlight: true },
         ],
       },

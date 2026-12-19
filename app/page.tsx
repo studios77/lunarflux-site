@@ -60,7 +60,7 @@ export default function Home() {
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: `${SITE_NAME} 서비스`,
-          // 서비스 목록 순서를 실제 주력에 맞춥니다 — AI 코로케이션 → 보안 4축 → 서버 운영.
+          // 서비스 목록 순서를 실제 주력에 맞춥니다 — GPU 서버 코로케이션 → 보안 4축 → 서버 운영.
           itemListElement: [
             {
               '@type': 'Offer',
@@ -75,7 +75,7 @@ export default function Home() {
               '@type': 'Offer',
               itemOffered: {
                 '@type': 'Service',
-                name: 'AIDC 코로케이션',
+                name: 'GPU 서버 코로케이션',
                 description:
                   '고객 GPU 서버 입주 · 고전력 상면 임대. 랙당 최대 40kW, GPU 전용 냉각, 이중화 전력, 10G/40G 네트워크, 24시간 관제.',
               },
@@ -136,7 +136,7 @@ export default function Home() {
       />
       <Nav />
       <main id="main-content">
-        {/* 2026-12-13 글로벌 브랜드형 리디자인. 히어로 → AIDC 코로케이션 →
+        {/* 2026-12-13 글로벌 브랜드형 리디자인. 히어로 → GPU 서버 코로케이션 →
             AI 보안 플랫폼 → Guard → 서버 운영 → 상담. 예전 Hero·Flagship·
             Services·ClosingCta 는 git 기록에 있습니다. */}
         <HomeLanding />

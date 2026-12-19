@@ -155,12 +155,12 @@ export default function Services() {
           })}
         </div>
 
-        {/* 보안과 함께 회사의 두 축인 AI 코로케이션. 수치는 servicesData 의 aidc
+        {/* 보안과 함께 회사의 두 축인 GPU 서버 코로케이션. 수치는 servicesData 의 aidc
             specs·highlights 와 같은 값입니다. */}
         <div className="reveal mt-6 flex flex-col gap-4 rounded-2xl border border-accent/40 bg-elev px-8 py-7 sm:flex-row sm:items-center">
           <div className="min-w-0">
             <p className="break-keep text-[1.125rem] font-bold tracking-[-0.02em] text-fg">
-              AIDC 코로케이션
+              GPU 서버 코로케이션
             </p>
             <p className="mt-1.5 break-keep text-body text-fg-muted">
               보유한 GPU 서버를 AI 전용 데이터센터에 입주시킵니다. 랙당 최대 40kW 고전력 상면,
@@ -171,7 +171,7 @@ export default function Services() {
             href="/services/aidc/"
             className="shrink-0 font-mono text-meta tracking-[0.04em] text-accent transition-colors hover:text-accent-2 sm:ml-auto"
           >
-            AIDC 코로케이션 →
+            GPU 서버 코로케이션 →
           </Link>
         </div>
 
